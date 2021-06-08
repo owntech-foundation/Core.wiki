@@ -1,0 +1,1 @@
+OwnTech Data acquisition Zephyr Module is in charge of acquiring data from ADC OwnTech Power Converter ADCs.
