@@ -1,1 +1,1 @@
-OwnTech HRTIM driver Zephyr Module is in charge of OwnTech Power Converter Neutral-Ground switch.
+**OwnTech NGND driver** Zephyr Module is in charge of OwnTech Power Converter Neutral-Ground switch.
