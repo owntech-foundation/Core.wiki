@@ -1,1 +1,1 @@
-OwnTech HRTIM driver Zephyr Module is in charge of STM32 G4 High-Resolution timer.
+**OwnTech HRTIM driver** Zephyr Module is in charge of STM32 G4 High-Resolution timer.
