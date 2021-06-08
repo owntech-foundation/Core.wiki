@@ -1,0 +1,1 @@
+**OwnTech Timer driver** Zephyr Module is in charge of STM32 G4 Timers.
