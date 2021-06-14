@@ -3,6 +3,8 @@ The Core project is the main repository intended to be cloned by end-users.
 
 It provides all the configuration required to begin a project with OwnTech Power API, and includes the ability to automatically download OwnTech libraries.
 
+Use the sidebar on the right of the page to navigate this Wiki.
+
 # Working with OwnTech Power API
 
 What you need is to clone the Core repository:
