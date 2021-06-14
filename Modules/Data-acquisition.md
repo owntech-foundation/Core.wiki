@@ -1,7 +1,7 @@
 **OwnTech Data acquisition** Zephyr Module is in charge of acquiring data from OwnTech Power Converter ADCs.
 
 # Overview
-The Data acquisition module initializes the ADCs and DMAs to perform periodic acquisitions of the power converters voltages and current, and dispatches them in per-channel FIFOs.
+The Data acquisition module initializes the ADCs and DMAs to perform periodic acquisitions of the power converters voltages and currents, and dispatches them in per-channel FIFOs.
 
 To use the Data acquisition module, just include `"data_acquisition.h"` in your source file.
 
@@ -18,7 +18,9 @@ Some additional functions are also available:
 - `uint32_t data_dispatch_how_many_adc1_reading_been_lost()`
 - `uint32_t data_dispatch_how_many_adc2_reading_been_lost()`
 
-After calling the `data_acquisition_init()` function, you can check if data is available for a specific reading by calling `data_dispatch_get_values_available_in_adc1_channel()` or `data_dispatch_get_values_available_in_adc2_channel()`. If (and only if) the value returned by one of this function is greater than 0, you can call respectively `data_dispatch_get_next_value_from_adc1_channel()` or `data_dispatch_get_next_value_from_adc2_channel()` to pop the data out of the FIFO.
+All parameters for these functions are the channel numbers. Refer to section **Available channels** below for channels descriptions.
+
+After calling the `data_acquisition_init()` function, you can check if data is available for a specific channel by calling `data_dispatch_get_values_available_in_adc1_channel()` or `data_dispatch_get_values_available_in_adc2_channel()`. If (and only if) the value returned by one of this function is greater than 0, you can call respectively `data_dispatch_get_next_value_from_adc1_channel()` or `data_dispatch_get_next_value_from_adc2_channel()` to pop the data out of the FIFO.
 
 # Available channels
 
