@@ -1,12 +1,45 @@
-**OwnTech Data acquisition** Zephyr Module is in charge of acquiring data from ADC OwnTech Power Converter ADCs.
+**OwnTech Data acquisition** Zephyr Module is in charge of acquiring data from OwnTech Power Converter ADCs.
+
+# Overview
+The Data acquisition module initializes the ADCs and DMAs to perform periodic acquisitions of the power converters voltages and current, and dispatches them in per-channel FIFOs.
 
 To use the Data acquisition module, just include `"data_acquisition.h"` in your source file.
 
-Function provided by this module:
-- `data_acquisition_init()`
-- `data_dispatch_get_values_available_in_adc1_channel(uint8_t)`
-- `data_dispatch_get_values_available_in_adc2_channel(uint8_t)`
-- `data_dispatch_get_next_value_from_adc1_channel(uint8_t)`
-- `data_dispatch_get_next_value_from_adc2_channel(uint8_t)`
+Main functions provided by this module are:
+- `void data_acquisition_init()`
+- `uint32_t data_dispatch_get_values_available_in_adc1_channel(uint8_t)`
+- `uint32_t data_dispatch_get_values_available_in_adc2_channel(uint8_t)`
+- `uint16_t data_dispatch_get_next_value_from_adc1_channel(uint8_t)`
+- `uint16_t data_dispatch_get_next_value_from_adc2_channel(uint8_t)`
 
-A sample of how to configure the Data acquisition module can be found in the [OPALIB Quick start](https://gitlab.laas.fr/owntech/power-api/opalib-quick-start/-/blob/main/src/opalib_quick_start.c).
+Some additional functions are also available:
+- `char* data_dispatch_get_adc1_channel_name(uint8_t)`
+- `char* data_dispatch_get_adc2_channel_name(uint8_t)`
+- `uint32_t data_dispatch_how_many_adc1_reading_been_lost()`
+- `uint32_t data_dispatch_how_many_adc2_reading_been_lost()`
+
+After calling the `data_acquisition_init()` function, you can check if data is available for a specific reading by calling `data_dispatch_get_values_available_in_adc1_channel()` or `data_dispatch_get_values_available_in_adc2_channel()`. If (and only if) the value returned by one of this function is greater than 0, you can call respectively `data_dispatch_get_next_value_from_adc1_channel()` or `data_dispatch_get_next_value_from_adc2_channel()` to pop the data out of the FIFO.
+
+# Available channels
+
+Allowed values for the functions parameters are the channel numbers.
+
+There are currently 3 channels for each ADCs, which are:
+- ADC 1
+  - **0**: i1-low
+  - **1**: i2-low
+  - **2**: i-high
+- ADC 2
+  - **0**: v1-low
+  - **1**: v2-low
+  - **2**: v-high
+
+# Additional functions
+
+For convenience, functions `data_dispatch_get_adc1_channel_name()` and `data_dispatch_get_adc2_channel_name()` give you the name of the channel for a specific FIFO.
+
+Functions `data_dispatch_how_many_adc1_reading_been_lost()` and `data_dispatch_how_many_adc2_reading_been_lost()` can be used to identify specific cases were the FIFOs weren't large enough and led to data being overwritten in the FIFOs. After returning the count of lost data, the error counters are reset. Note that:
+- There is no parameter to these functions, only giving the number of lost data for an ADC regardless of the channel,
+- If data is overwritten, the oldest data is always overwritten first,
+- By design, there is always some amount of data that is lost at the beginning due to ADCs starting early in the initialization phase,
+- You should not require these functions except if you tweak the modules (either buffers sizes or acquisition period).
