@@ -24,7 +24,7 @@ Finally, to synchronize your own repository (assuming it is called `origin` in y
 
 `git push origin main`
 
-# Wow, this seem complicated! Is there another way to do?
+# Wow, this seems complicated! Is there another way to do?
 
 A simpler way to do would be to work on a branch different from `main` on your own fork.
 
