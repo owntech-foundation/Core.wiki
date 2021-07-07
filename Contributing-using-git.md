@@ -23,3 +23,13 @@ You can then pull the changes (you can omit the `--rebase` parameter if you didn
 Finally, to synchronize your own repository (assuming it is called `origin` in your remote list), type:
 
 `git push origin main`
+
+# Wow, this seem complicated! Is there another way to do?
+
+A simpler way to do would be to work on a branch different from `main` on your own fork.
+
+At the time your code is stable, pull the `main` branch from the original repository:
+
+`git pull owntech main`
+
+Then import all the code from your branch to the `main` branch, commit and push to your own repository. You can then prepare a merge request.
