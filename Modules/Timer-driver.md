@@ -1,5 +1,7 @@
 **OwnTech Timer driver** Zephyr Module is in charge of STM32 G4 Timers.
 
+The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_TIMER_DRIVER=n` in `prj.conf` to prevent the driver from loading.
+
 To use the Timer driver module, just include `"timer.h"` in your source file.
 
 The Timer driver module allows you to control a timer on the STM32 G4 board. Currently, only the Timer 6 is supported.
