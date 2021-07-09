@@ -1,5 +1,7 @@
 **OwnTech Data acquisition** Zephyr Module is in charge of acquiring data from OwnTech Power Converter ADCs.
 
+The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_DATA_ACQUISITION=n` in `prj.conf` to prevent the module from loading.
+
 # Overview
 The Data acquisition module initializes the ADCs and DMAs to perform periodic acquisitions of the power converters voltages and currents, and dispatches them in per-channel FIFOs.
 
