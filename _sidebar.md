@@ -5,5 +5,6 @@
   - [Leg driver module](Modules/Leg driver)
   - [NGND driver module](Modules/NGND driver)
   - [Timer driver module](Modules/Timer driver)
+  - [Vrefbuf driver module](Modules/VREFBUF driver)
 - [OwnTech Power API Libraries](OwnTech Power API Libraries)
 - [Contributing using git](Contributing using git)
