@@ -1,12 +1,8 @@
-**OwnTech NGND driver** Zephyr Module is in charge of OwnTech Power Converter Neutral-Ground switch.
+**OwnTech NGND driver** Zephyr Module is in charge of driving the Neutral-Ground switch of the Power Converter.
 
-The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_NGND_DRIVER=n` in `prj.conf` to prevent the module from loading. However, even if not use directly by your code, disabling this driver may lead to power converter not outputting any power.
+The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_NGND_DRIVER=n` in `prj.conf` to prevent the module from loading. However, even if not used directly by your code, disabling this driver may lead to power converter not outputting any power.
 
 [[_TOC_]]
-
-# Overview
-
-The NGND driver drives the Neutral-Ground switch of the Power Converter.
 
 # How to use
 
