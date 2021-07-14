@@ -1,7 +1,11 @@
+# Introduction
+
 Owntech Power API is the modular embedded software running on the OwnTech Power Converter.
 The Core project is the main repository intended to be cloned by end-users.
 
-It provides all the configuration required to begin a project with OwnTech Power API, and includes the ability to automatically download OwnTech libraries.
+It provides all the configuration required to begin a project with OwnTech Power API, and includes the ability to automatically download [OwnTech libraries](OwnTech Power API Libraries).
+
+Owntech Power API is  based on the [Zephyr](https://zephyrproject.org/) operating system which is extended using hardware-specific [modules](Zephyr modules).
 
 Use the sidebar on the right of the page to navigate this Wiki.
 
