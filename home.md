@@ -14,6 +14,8 @@ Use the sidebar on the right of the page to navigate this Wiki.
 What you need is to clone the Core repository:
 `git clone https://gitlab.laas.fr/owntech/power-api/core.git owntech_power_api`
 
+Then open the `owntech_power_api` folder using VS Code.
+
 More details can be found in the [readme file](https://gitlab.laas.fr/owntech/power-api/core/-/blob/main/README.md).
 
 # Contributing to OwnTech Power API
