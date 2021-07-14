@@ -8,4 +8,7 @@
   - [Timer driver module](Modules/Timer driver)
   - [Vrefbuf driver module](Modules/VREFBUF driver)
 - [OwnTech Power API Libraries](OwnTech Power API Libraries)
+  - [OPALIB Quick Start](https://gitlab.laas.fr/owntech/power-api/opalib-quick-start/-/wikis/home)
+  - [OPALIB PID Voltage mode](https://gitlab.laas.fr/owntech/power-api/opalib-pid/-/wikis/home)
+  - [OPALIB PID Current mode](https://gitlab.laas.fr/owntech/power-api/opalib-pid-current-mode/-/wikis/home)
 - [Contributing using git](Contributing using git)
