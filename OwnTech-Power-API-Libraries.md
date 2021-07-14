@@ -4,4 +4,5 @@ To enable a Power API Library, edit the `src/owntech.ini` file. In this file, yo
 
 Currently available libraries:
 - [OPALIB Quick Start](https://gitlab.laas.fr/owntech/power-api/opalib-quick-start/-/wikis/home)
-- [OPALIB PID](https://gitlab.laas.fr/owntech/power-api/opalib-pid/-/wikis/home)
+- [OPALIB PID Voltage mode](https://gitlab.laas.fr/owntech/power-api/opalib-pid/-/wikis/home)
+- [OPALIB PID Current mode](https://gitlab.laas.fr/owntech/power-api/opalib-pid-current-mode/-/wikis/home)
