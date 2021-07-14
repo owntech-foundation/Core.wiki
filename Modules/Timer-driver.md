@@ -74,6 +74,6 @@ void main(void)
 	};
 	timer_config(timer6, &timer_cfg);
 
-	timer_start(timer6);
+	timer_start(timer6, 50); // user_defined_isr() will be called every 50 µs
 }
 ```
