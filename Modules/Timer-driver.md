@@ -43,7 +43,7 @@ This structure is used to configure the callback function called when the timer 
 
 ## timer_start()
 
-The `timer_start()` function is used to start the timer. It takes as a parameter the duration of the timer, in µs. The allowed values for duration is an integer within range [1:6553].
+The `timer_start()` function is used to start the timer. It takes as a parameter the duration of the timer, in µs. The allowed values for duration is an integer within range [ 1 : 6553 ].
 
 ## timer_get_count()
 
