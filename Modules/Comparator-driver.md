@@ -1,3 +1,15 @@
 **OwnTech Comparator driver** Zephyr Module is in charge of STM32 G4 COMP peripheral.
 
 The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_COMPARATOR_DRIVER=n` in `prj.conf` to prevent the module from loading.
+
+# Driver capabilities
+
+This driver does not use the standard Zephyr Driver model for now. It is a very specifically-tuned driver for the usage of the OwnTech board.
+
+It configures the COMP1 and COMP3 to compare the value of the DAC1 and DAC3 to signals from the analog part of the board.
+
+The only available function is:
+```c
+void comparator_init();
+```
+Which must be called in the init phase when the power converter is in Current mode.
