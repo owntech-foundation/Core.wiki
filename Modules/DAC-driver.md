@@ -35,3 +35,28 @@ const struct device* dac3 = device_get_binding(DAC3_LABEL);
 
 Using one of these pointers, the user is able to interact with the driver functions of the specific peripheral. The pointer must be provided as first argument of all driver-related functions.
 
+
+## dac_set_const_value()
+This function is used to configure a DAC as a constant generator. It just takes as an argument the channel on which the value has to be generated and the value to generate:
+```c
+dac_set_const_value(dac1, 1, 1024);
+```
+Note that after setting the initial value, the channel must be started using `dac_start()`.
+To change the value during the course of your program, this function can be called without having to stop the channel.
+
+
+## dac_set_function(), dac_function_update_reset() and dac_function_update_step()
+
+**TODO**
+
+
+## dac_pin_configure()
+
+**TODO**
+
+
+## dac_start() and dac_stop()
+
+These function are used to start and stop a channel.
+
+A channel can be started **after** its initial configuration has been made, using either `dac_set_const_value()` or `dac_set_function()`, and if required `dac_pin_configure()`.
