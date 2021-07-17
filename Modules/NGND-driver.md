@@ -20,7 +20,7 @@ void ngnd_set(const struct device* dev, int value);
 ```
 With `value` either 0 or 1.
 
-# Example of use
+## Example
 
 ```c
 #include "ngnd.h"
@@ -37,3 +37,7 @@ void enable_ngnd()
   ngnd_set(ngnd_driver, 1);
 }
 ```
+
+# Technical information
+
+This driver has an almost-Zephyr-style implementation. It does use the standard `DEVICE_DEFINE()` macro that allows it to be loaded automatically if the module is enabled. However, it does not condition its loading to the `ngnd` node presence in the device tree nor apply the board-agnostic layer used by Zephyr to allow generic driver.
