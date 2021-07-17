@@ -13,3 +13,11 @@ The only available function is:
 void comparator_init();
 ```
 Which must be called in the init phase when the power converter is in Current mode.
+
+# Technical information
+
+This driver does not follow a [Zephyr-style](https://docs.zephyrproject.org/latest/reference/drivers/index.html) implementation for now:
+- it only configures the comparators according to OwnTech Power converter requirements,
+- it requires a manual call to `comparator_init()` to be launched.
+
+A more generic implementation will be adopted in the future.
