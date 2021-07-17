@@ -26,7 +26,7 @@ To use the DAC driver module, you have to include `"dac.h"` in your source file:
 ```c
 #include "dac.h"
 ```
-Zephyr uses pointers to structures to interact with drivers. The pointer can be obtained using the following functions:
+Zephyr uses pointers to structures to interact with drivers. The required pointer can be obtained using the following functions:
 ```c
 const struct device* dac1 = device_get_binding(DAC1_LABEL);
 const struct device* dac2 = device_get_binding(DAC2_LABEL);
@@ -37,6 +37,10 @@ Using one of these pointers, the user is able to interact with the driver functi
 
 
 ## dac_set_const_value()
+
+```c
+    void dac_set_const_value(const struct device* dev, uint8_t channel, uint32_t value)
+```
 This function is used to configure a DAC as a constant generator. It just takes as an argument the channel on which the value has to be generated and the value to generate:
 ```c
 dac_set_const_value(dac1, 1, 1024);
@@ -47,15 +51,66 @@ To change the value during the course of your program, this function can be call
 
 ## dac_set_function(), dac_function_update_reset() and dac_function_update_step()
 
+
+```c
+    void dac_set_function(const struct device* dev, uint8_t channel, const dac_function_config_t* function_config)
+    void dac_function_update_reset(const struct device* dev, uint8_t channel, uint32_t reset_data)
+    void dac_function_update_step(const struct device* dev, uint8_t channel, uint32_t step_data)
+```
+
 **TODO**
 
 
 ## dac_pin_configure()
 
-**TODO**
 
+```c
+    void dac_pin_configure(const struct device* dev, uint8_t channel, const dac_pin_config_t* pin_config)
+```
+
+This function is used to set the pin configuration of the DAC output. It must be called before starting the channel with `dac_start()`. For now, this function is tightly linked to the STM32 LL macros, and requires including `stm32_ll_dac.h`.
+
+The functions takes a structure parameter, defined as follows: 
+```c
+typedef struct
+{
+	uint32_t pin_connect;
+	uint32_t pin_buffer_enable;
+} dac_pin_config_t;
+```
+Allowed values are:
+- `pin_connect`: `LL_DAC_OUTPUT_CONNECT_GPIO` or `LL_DAC_OUTPUT_CONNECT_INTERNAL`.
+- `pin_buffer_enable`: `LL_DAC_OUTPUT_BUFFER_ENABLE` or `LL_DAC_OUTPUT_BUFFER_DISABLE`.
+
+For more information about these values, please refer to [RM0440](https://www.st.com/content/ccc/resource/technical/document/reference_manual/group0/7c/b0/25/29/1b/a2/42/b2/DM00355726/files/DM00355726.pdf/jcr:content/translations/en.DM00355726.pdf), section 22.4.2.
+
+### Example
+
+```c
+#include <stm32_ll_dac.h>
+#include "dac.h"
+
+void configure_dac_pin()
+{
+	const struct device* dac2 = device_get_binding(DAC2_LABEL);
+
+	dac_pin_config_t pin_config =
+	{
+		.pin_connect       = LL_DAC_OUTPUT_CONNECT_GPIO,
+		.pin_buffer_enable = LL_DAC_OUTPUT_BUFFER_ENABLE
+	};
+
+	dac_pin_configure(dac2, 1, &pin_config);
+}
+```
 
 ## dac_start() and dac_stop()
+
+
+```c
+    void dac_start(const struct device* dev, uint8_t channel)
+    void dac_stop(const struct device* dev, uint8_t channel)
+```
 
 These function are used to start and stop a channel.
 
