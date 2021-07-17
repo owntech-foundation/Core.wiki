@@ -63,7 +63,6 @@ These functions are used to configure a generator function of the DAC. `dac_set_
 Notes:
 - `dac_set_function()` must be called called before starting the channel with `dac_start()`, while the other two must only be called to change the values while the function is running.
 - Calling the value-changing functions if `dac_set_function()` has not been called will result in call being ignored.
-- Calling the value-changing functions if `dac_set_function()` has been called but the channel has not been started will result if channel start. It is not advised to do so. A future release of this module will ensure such calls being ignored.
 -  For now, the `dac_set_function()` function is tightly linked to the STM32 LL macros, and requires including `stm32_ll_dac.h`.
 
 The `dac_set_function()` function takes a structure parameter, defined as follows: 
@@ -84,7 +83,6 @@ Allowed values are:
 - `polarity`: `LL_DAC_SAWTOOTH_POLARITY_DECREMENT` or `LL_DAC_SAWTOOTH_POLARITY_INCREMENT`.
 - `reset_data`: integer between `0x000` and `0xFFF`.
 - `step_data`: 12.4 bit format between `0x000.0` and `0xFFF.F` (without the `.`).
-
 
 For more information about these values, please refer to [RM0440](https://www.st.com/content/ccc/resource/technical/document/reference_manual/group0/7c/b0/25/29/1b/a2/42/b2/DM00355726/files/DM00355726.pdf/jcr:content/translations/en.DM00355726.pdf), sections 22.4.2 and 22.4.9 to 22.4.11.
 
