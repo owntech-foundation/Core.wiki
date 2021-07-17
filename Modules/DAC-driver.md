@@ -67,6 +67,14 @@ A channel can be started **after** its initial configuration has been made, usin
 
 # Technical information
 
-This driver has a [Zephyr-style](https://docs.zephyrproject.org/latest/reference/drivers/index.html) implementation. It does use the standard `DEVICE_DT_DEFINE()` macro that allows it to be loaded automatically if the module is enabled and the device is activated in the device tree. It also provides a board-agnostic layer that would allow, if wanted, to write Timer drivers for other boards.
+While Zephyr provides a DAC driver, it does not provide advanced function support, only constant value set. This driver is intended at supporting STM32G4 DAC functions, such as Sawtooth generation. In order to avoid conflict with Zephyr DAC driver, the configuration option `CONFIG_DAC` **must not** be set to `y` in `prj.conf`.
+
+This driver has a [Zephyr-style](https://docs.zephyrproject.org/latest/reference/drivers/index.html) implementation. It does use the standard `DEVICE_DT_DEFINE()` macro that allows it to be loaded automatically if the module is enabled and the device is activated in the device tree. It also provides a board-agnostic layer that would allow, if wanted, to write DAC drivers for other boards.
 
 The only difference with a Zephyr driver would be that it explicitly and individually checks for the presence and status of `dac1`, `dac2` and `dac3` nodes in the device tree instead of being fully generic and run as many drivers as there are compatible nodes.
+
+## Limitations
+
+While enums are provided for `sawtooth`, `noise` and `triangle` functions, only `sawtooth` is supported by this driver at the time.
+
+Moreover, configuring the Sawtooth function or pin state requires including `stm32_ll_dac.h` for now, as the driver directly uses macros defined in this file. It will be made more generic in a future release.
