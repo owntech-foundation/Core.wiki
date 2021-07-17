@@ -80,6 +80,6 @@ void main(void)
 
 # Technical information
 
-This driver has a Zephyr-style implementation. It does use the standard `DEVICE_DT_DEFINE()` macro that allows it to be loaded automatically if the module is enabled and the device is activated in the device tree. It also provides a board-agnostic layer that would allow, if wanted, to write Timer drivers for other boards.
+This driver has a [Zephyr-style](https://docs.zephyrproject.org/latest/reference/drivers/index.html) implementation. It does use the standard `DEVICE_DT_DEFINE()` macro that allows it to be loaded automatically if the module is enabled and the device is activated in the device tree. It also provides a board-agnostic layer that would allow, if wanted, to write Timer drivers for other boards.
 
 The only difference with a Zephyr driver would be that it explicitly and individually checks for the presence and status of `timers6` and `timers7` nodes in the device tree instead of being fully generic and run as many drivers as there are compatible nodes.
