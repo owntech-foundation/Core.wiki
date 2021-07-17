@@ -58,8 +58,59 @@ To change the value during the course of your program, this function can be call
     void dac_function_update_step(const struct device* dev, uint8_t channel, uint32_t step_data)
 ```
 
-**TODO**
+These functions are used to configure a generator function of the DAC. `dac_set_function()` provides the initial configuration of the function, while `dac_function_update_reset()` and `dac_function_update_step()` allow to change the values of the function.
 
+Notes:
+- `dac_set_function()` must be called called before starting the channel with `dac_start()`, while the other two must only be called to change the values while the function is running.
+- Calling the value-changing functions if `dac_set_function()` has not been called will result in call being ignored.
+- Calling the value-changing functions if `dac_set_function()` has been called but the channel has not been started will result if channel start. It is not advised to do so. A future release of this module will ensure such calls being ignored.
+-  For now, the `dac_set_function()` function is tightly linked to the STM32 LL macros, and requires including `stm32_ll_dac.h`.
+
+The `dac_set_function()` function takes a structure parameter, defined as follows: 
+```c
+typedef struct
+{
+	dac_function_t dac_function;
+	uint32_t       trigger_source;
+	uint32_t       step_trigger_source;
+	uint32_t       polarity;
+	uint32_t       reset_data;
+	uint32_t       step_data;
+} dac_function_config_t;
+```
+Allowed values are:
+- `dac_function`: `dac_function_noise`, `dac_function_triangle` or `dac_function_sawtooth`. NOTE: Only Sawtooth function is implemented for now.
+- `trigger_source` and `step_trigger_source`: either `LL_DAC_TRIG_SOFTWARE` or any macro with prefix `LL_DAC_TRIG_EXT_` defined in `stm32_ll_dac.h`
+- `polarity`: `LL_DAC_SAWTOOTH_POLARITY_DECREMENT` or `LL_DAC_SAWTOOTH_POLARITY_INCREMENT`.
+- `reset_data`: integer between `0x000` and `0xFFF`.
+- `step_data`: 12.4 bit format between `0x000.0` and `0xFFF.F` (without the `.`).
+
+
+For more information about these values, please refer to [RM0440](https://www.st.com/content/ccc/resource/technical/document/reference_manual/group0/7c/b0/25/29/1b/a2/42/b2/DM00355726/files/DM00355726.pdf/jcr:content/translations/en.DM00355726.pdf), sections 22.4.2 and 22.4.9 to 22.4.11.
+
+### Example
+
+```c
+#include <stm32_ll_dac.h>
+#include "dac.h"
+
+void configure_dac_sawtooth()
+{
+	const struct device* dac1 = device_get_binding(DAC1_LABEL);
+
+	dac_function_config_t function_config =
+	{
+		.dac_function = dac_function_sawtooth,
+		.trigger_source = LL_DAC_TRIG_EXT_HRTIM_RST_TRG1,
+		.step_trigger_source = LL_DAC_TRIG_EXT_HRTIM_STEP_TRG1,
+		.polarity = LL_DAC_SAWTOOTH_POLARITY_DECREMENT,
+		.reset_data = 4000,
+		.step_data = 200
+	};
+
+	dac_set_function(dac1, 1, &function_config);
+}
+```
 
 ## dac_pin_configure()
 
@@ -116,9 +167,39 @@ These function are used to start and stop a channel.
 
 A channel can be started **after** its initial configuration has been made, using either `dac_set_const_value()` or `dac_set_function()`, and if required `dac_pin_configure()`.
 
-## Example
+## Full configuration example
 
-**TODO**
+```c
+#include <stm32_ll_dac.h>
+#include "dac.h"
+
+void configure_dac1()
+{
+	const struct device* dac1 = device_get_binding(DAC1_LABEL);
+
+	dac_function_config_t function_config =
+	{
+		.dac_function = dac_function_sawtooth,
+		.trigger_source = LL_DAC_TRIG_EXT_HRTIM_RST_TRG1,
+		.step_trigger_source = LL_DAC_TRIG_EXT_HRTIM_STEP_TRG1,
+		.polarity = LL_DAC_SAWTOOTH_POLARITY_DECREMENT,
+		.reset_data = 4000,
+		.step_data = 200
+	};
+
+	dac_pin_config_t pin_config =
+	{
+		.pin_connect       = LL_DAC_OUTPUT_CONNECT_INTERNAL,
+		.pin_buffer_enable = LL_DAC_OUTPUT_BUFFER_DISABLE
+	};
+
+	dac_set_function(dac1, 1, &function_config);
+	dac_pin_configure(dac1, 1, &pin_config);
+	dac_start(dac1, 1);
+}
+
+
+```
 
 # Technical information
 
