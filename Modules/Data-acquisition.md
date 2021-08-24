@@ -32,13 +32,16 @@ Allowed values for the functions parameters are the channel numbers.
 
 There are currently 3 channels for each ADCs, which are:
 - ADC 1
-  - **0**: i1-low
-  - **1**: i2-low
-  - **2**: i-high
+  - **2**: i1-low
+  - **7**: i2-low
+  - **8**: i-high
 - ADC 2
-  - **0**: v1-low
-  - **1**: v2-low
-  - **2**: v-high
+  - **1**: v1-low
+  - **6**: v2-low
+  - **9**: v-high
+
+![µC_scheme](uploads/e171db02a62e1fcfa4381144abd8bfd5/µC_scheme.png)
+*Representation of the µController external pins*
 
 # Additional functions
 
