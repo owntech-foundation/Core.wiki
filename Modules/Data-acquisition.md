@@ -31,14 +31,16 @@ After calling the `data_acquisition_init()` function, you can check if data is a
 Allowed values for the functions parameters are the channel numbers.
 
 There are currently 3 channels for each ADCs, which are:
-- ADC 1
-  - **2**: i1-low
-  - **7**: i2-low
-  - **8**: i-high
-- ADC 2
-  - **1**: v1-low
-  - **6**: v2-low
-  - **9**: v-high
+
+| Measurement | Pin | ADC | Channel |
+| ------      | --- | --- |  ------ |
+| i1_low      | PA1 |  1  |    2    |
+| i2_low      | PC1 |  1  |    7    |
+| i_high      | PC2 |  1  |    8    |
+| V1_low      | PA0 |  2  |    1    |
+| V2_low      | PC0 |  2  |    6    |
+| V_high      | PC3 |  2  |    9    |
+
 
 ![µC_scheme](uploads/e171db02a62e1fcfa4381144abd8bfd5/µC_scheme.png)
 *Representation of the µController external pins*
