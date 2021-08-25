@@ -11,6 +11,6 @@
   - [OPALIB Quick Start](https://gitlab.laas.fr/owntech/power-api/opalib-quick-start/-/wikis/home)
   - [OPALIB PID Voltage mode](https://gitlab.laas.fr/owntech/power-api/opalib-pid/-/wikis/home)
   - [OPALIB PID Current mode](https://gitlab.laas.fr/owntech/power-api/opalib-pid-current-mode/-/wikis/home)
-- [Contributing to OwnTech](Contributing using git)
+- [Contributing to OwnTech](Contibuting guidelines)
   - [Contributing using git](Contributing using git)
 - [Additional resources](Additional resources)
