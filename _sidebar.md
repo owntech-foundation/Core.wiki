@@ -12,3 +12,4 @@
   - [OPALIB PID Voltage mode](https://gitlab.laas.fr/owntech/power-api/opalib-pid/-/wikis/home)
   - [OPALIB PID Current mode](https://gitlab.laas.fr/owntech/power-api/opalib-pid-current-mode/-/wikis/home)
 - [Contributing using git](Contributing using git)
+- [Additional resources](Additional resources)
