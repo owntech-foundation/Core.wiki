@@ -32,6 +32,7 @@ Allowed values for the functions parameters are the channel numbers.
 
 There are currently 3 channels for each ADCs, which are:
 
+
 | Measurement | Pin | ADC | Channel |
 | ------      | --- | --- |  ------ |
 | i1_low      | PA1 |  1  |    2    |
