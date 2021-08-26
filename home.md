@@ -11,6 +11,8 @@ Use the sidebar on the right of the page to navigate this Wiki.
 
 # Working with OwnTech Power API
 
+You need a working VS Code environment with the PlatformIO extension installed. Check [this page](Additional resources) for additional information on how to install these.
+
 What you need is to clone the Core repository:
 `git clone https://gitlab.laas.fr/owntech/power-api/core.git owntech_power_api`
 
