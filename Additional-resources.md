@@ -1,3 +1,9 @@
+Development Environment
+- [Installing VS Code on Linux](https://code.visualstudio.com/docs/setup/linux)
+- [Installing VS Code on Windows](https://code.visualstudio.com/docs/setup/windows)
+- [PlatformIO plugin for VS Code](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide)
+
+Rerefences
 - [STM32G4 Reference manual](https://www.st.com/content/ccc/resource/technical/document/reference_manual/group0/7c/b0/25/29/1b/a2/42/b2/DM00355726/files/DM00355726.pdf/jcr:content/translations/en.DM00355726.pdf)
 - [Zephyr Documentation](https://docs.zephyrproject.org/2.6.0/)
 - [PlatformIO Documentation](https://docs.platformio.org/en/latest/)
