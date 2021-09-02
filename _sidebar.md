@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Zephyr modules](Zephyr modules)
+  - [CAN API module](Modules/CAN API)
   - [Comparator driver module](Modules/Comparator driver)
   - [DAC driver module](Modules/DAC driver)
   - [Data acquisition module](Modules/Data acquisition)
