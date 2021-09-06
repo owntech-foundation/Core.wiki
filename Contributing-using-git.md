@@ -4,9 +4,9 @@ This page is intended at detailing the flow of contribution. Git is sometimes a 
 
 First, you need to fork the repository you want to contribute in. To do so, use you favorite git manager such as GitLab or GitHub and import the existing repository.
 
-You can then clone your repository locally, and work in it the way you want. However, if you intend at contributing to the original repository, you must ensure your changes are fast-forward regarding the `main` branch.
+You can then clone your personal repository locally, and work in it the way you want. However, if you intend at proposing your changes for merging to the original repository, you must ensure your are **not** working in the `main` branch: create a branch of your own to include your contributions. This way of doing ensures that, if the `main` branch of the original repository is updated while you're working on your contributions, your personal repository will not be out-of-sync.
 
-When you're satisfied with a change and want to contribute it to the main repository, you must fill a merge request.
+When you're satisfied with a change and want to contribute it to the main repository, you must fill a merge request of your branch into the `main` branch of the original repository.
 
 # How to synchronize my own repository with the original?
 
@@ -16,20 +16,10 @@ To do so, you must add the original repository to your local copy. For example, 
 
 `git remote add owntech https://gitlab.laas.fr/owntech/power-api/core.git`
 
-You can then pull the changes (you can omit the `--rebase` parameter if you didn't make any changes yet):
+You can then pull the changes (note: if you work in the `main` branch despite of our recommendations, you may need to add a `--rebase` parameter):
 
-`git pull --rebase owntech main`
+`git pull owntech main`
 
 Finally, to synchronize your own repository (assuming it is called `origin` in your remote list), type:
 
 `git push origin main`
-
-# Wow, this seems complicated! Is there another way to do?
-
-A simpler way to do would be to work on a branch different from `main` on your own fork.
-
-At the time your code is stable, pull the `main` branch from the original repository:
-
-`git pull owntech main`
-
-Then import all the code from your branch to the `main` branch, commit and push to your own repository. You can then prepare a merge request.
