@@ -1,0 +1,1 @@
+__This module is not in production for now. It is only available on [this repository](https://gitlab.laas.fr/cfoucher/core/-/tree/can_integration) until it is stable enough for the main branch.__
