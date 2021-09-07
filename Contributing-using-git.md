@@ -32,7 +32,7 @@ When you're satisfied with your change and want to contribute it to the main rep
 
 Then, push your branch to your own repository.
 
-__Example, assuming your repository is registerd as `origin` in your local repository:__
+__Example, assuming your online repository is registered as `origin` in your local repository:__
 ```
 git push origin my_branch
 ```
