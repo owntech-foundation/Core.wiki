@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 This page is intended at detailing the flow of contribution. Git is sometimes a complicated flow thus we detail here some processes that can be useful when contributing.
 
 # How to contribute?
@@ -25,7 +27,8 @@ git remote add owntech https://gitlab.laas.fr/owntech/power-api/core.git
 git pull owntech main
 ```
 
-When you're satisfied with a change and want to contribute it to the main repository, first check if there has been commits made to the `main` branch ahead of your branch root. If so, cherry-pick any such commit to your branch to make sure the merge does not introduce conflicts.
+## Pushing the changes
+When you're satisfied with your change and want to contribute it to the main repository, first check if there has been commits made to the `main` branch ahead of your branch root. If so, cherry-pick any such commit to your branch to make sure the merge does not introduce conflicts.
 
 Then, push your branch to your own repository.
 
