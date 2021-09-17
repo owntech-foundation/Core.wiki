@@ -9,5 +9,6 @@ Technical information
 
 References
 - [STM32G4 Reference manual](https://www.st.com/content/ccc/resource/technical/document/reference_manual/group0/7c/b0/25/29/1b/a2/42/b2/DM00355726/files/DM00355726.pdf/jcr:content/translations/en.DM00355726.pdf)
+- [STM32 ADC modes and their applications](https://www.st.com/resource/en/application_note/cd00258017-stm32s-adc-modes-and-their-applications-stmicroelectronics.pdf)
 - [Zephyr Documentation](https://docs.zephyrproject.org/2.6.0/)
 - [PlatformIO Documentation](https://docs.platformio.org/en/latest/)
