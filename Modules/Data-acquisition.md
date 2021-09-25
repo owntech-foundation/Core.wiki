@@ -1,4 +1,4 @@
-**OwnTech Data acquisition** Zephyr Module is in charge of acquiring data from OwnTech Power Converter ADCs.
+**OwnTech Data Acquisition** Zephyr Module is in charge of acquiring data from OwnTech Power Converter sensors.
 
 The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_DATA_ACQUISITION=n` in `prj.conf` to prevent the module from loading.
 
