@@ -1,7 +1,5 @@
 **OwnTech NGND driver** Zephyr Module is in charge of driving the Neutral-Ground switch of the Power Converter.
 
-The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_NGND_DRIVER=n` in `prj.conf` to prevent the module from loading. However, even if not used directly by your code, disabling this module may lead to power converter not outputting any power.
-
 [[_TOC_]]
 
 # How to use
@@ -41,3 +39,7 @@ void enable_ngnd()
 # Technical information
 
 This driver has an almost-[Zephyr-style](https://docs.zephyrproject.org/latest/reference/drivers/index.html) implementation. It does use the standard `DEVICE_DEFINE()` macro that allows it to be loaded automatically if the module is enabled. However, it does not condition its loading to the `ngnd` node presence in the device tree nor apply the board-agnostic layer used by Zephyr to allow generic driver.
+
+# Enabling or disabling the module
+
+The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_NGND_DRIVER=n` in `prj.conf` to prevent the module from loading. However, even if not used directly by your code, disabling this module may lead to power converter not outputting any power.
