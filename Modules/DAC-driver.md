@@ -1,7 +1,5 @@
 **OwnTech DAC driver** Zephyr Module is in charge of STM32 G4 DAC peripheral.
 
-The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_DAC_DRIVER=n` in `prj.conf` to prevent the module from loading.
-
 [[_TOC_]]
 
 # Driver capabilities
@@ -212,3 +210,7 @@ The only difference with a Zephyr driver would be that it explicitly and individ
 While enums are provided for `sawtooth`, `noise` and `triangle` functions, only `sawtooth` is supported by this driver at the time.
 
 Moreover, configuring the Sawtooth function or pin state requires including `stm32_ll_dac.h` for now, as the driver directly uses macros defined in this file. It will be made more generic in a future release.
+
+# Enabling or disabling the module
+
+This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_DAC_DRIVER=n` in `prj.conf` to prevent the module from loading.
