@@ -1,7 +1,5 @@
 **OwnTech Data Acquisition** Zephyr Module is in charge of acquiring data from OwnTech Power Converter sensors.
 
-The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_DATA_ACQUISITION=n` in `prj.conf` to prevent the module from loading.
-
 [[_TOC_]]
 
 # Overview
@@ -85,3 +83,7 @@ There are currently 6 channels that can be acquired by either ADC 1 or ADC 2, an
 
 ![µC_scheme](uploads/e171db02a62e1fcfa4381144abd8bfd5/µC_scheme.png)
 *Representation of the µController external pins*
+
+# Enabling or disabling the module
+
+This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_DATA_ACQUISITION=n` in `prj.conf` to prevent the module from loading.
