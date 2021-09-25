@@ -37,4 +37,4 @@ __Example, assuming your online repository is registered as `origin` in your loc
 git push origin my_branch
 ```
 
-Finally, fill a merge request in GitLab for your branch into OwnTech's `main` branch.
+Finally, fill a [merge request](https://gitlab.laas.fr/owntech/power-api/core/-/merge_requests) in GitLab for your branch into OwnTech's `main` branch.
