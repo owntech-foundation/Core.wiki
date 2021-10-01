@@ -110,5 +110,4 @@ After login on the left bar click on **inputs** and then **Feed API Help**.
 
 Copy the key that allows either reading and writing or reading only and place it in the file skdconfig.h ESP side.
 
-
-![CLE](uploads/ae1fa27353a9d9ac1dae4258df7ef89a/CLE.png)
+![CLE](uploads/51b6a0f3b074e3bb2435b1b2180b002f/CLE.png)
