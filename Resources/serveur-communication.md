@@ -103,4 +103,11 @@ This site allows to supervise the data arriving from ESP by Wifi.
 in first time you have to create an account by clicking on register:
 
  
+![emoncms](uploads/249fd2fe5cba8226177745f1cf7be971/emoncms.png)
+
+After login on the left bar click on **inputs** and then **Feed API Help**. 
+![input](uploads/e9296de5b85213e557e1b27b38e2b32d/input.png)
+
+Copy the key that allows either reading and writing or reading only and place it in the file skdconfig.h ESP side.
+
 
