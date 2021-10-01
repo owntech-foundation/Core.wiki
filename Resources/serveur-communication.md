@@ -108,6 +108,6 @@ in first time you have to create an account by clicking on register:
 After login on the left bar click on **inputs** and then **Feed API Help**. 
 ![input](uploads/e9296de5b85213e557e1b27b38e2b32d/input.png)
 
-Copy the key that allows either reading and writing or reading only and place it in the file **skdconfig.h** ESP side.
+Copy the key that allows either reading and writing or reading only and place it in the **skdconfig.h** file in the ESP side.
 
 ![CLE](uploads/51b6a0f3b074e3bb2435b1b2180b002f/CLE.png)
