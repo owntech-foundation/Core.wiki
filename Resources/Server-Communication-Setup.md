@@ -113,7 +113,7 @@ In the **sdkconfig.h** file you have to enter:
 
 All of these are identified on the image below on the right.
 
-![sdkconfig](uploads/f34121faffc0f5fdebf0f326d268b237/sdkconfig.png)
+![sdkconfig](uploads/804ee4581ed053d15e3249d51d393a1d/sdkconfig.png)
 
 The sdk config file is located in the following path:
 
@@ -141,8 +141,7 @@ Copy the key that allows either reading and writing or reading only and place it
 
 Once the setup is complete you can check the list of variables on EMONCMS
 
-![CLE](uploads/51b6a0f3b074e3bb2435b1b2180b002f/CLE.png)
+![inputs](uploads/9aa26def4ed019add01c70ddf7e97485/inputs.png)
 
 And launch a visualization
-
-![CLE](uploads/51b6a0f3b074e3bb2435b1b2180b002f/CLE.png)
+![visualisation](uploads/5bfeb127361a8aea62a148e4bdc7b570/visualisation.png)
