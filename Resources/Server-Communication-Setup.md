@@ -144,4 +144,5 @@ Once the setup is complete you can check the list of variables on EMONCMS
 ![inputs](uploads/9aa26def4ed019add01c70ddf7e97485/inputs.png)
 
 And launch a visualization
-![visualisation](uploads/5bfeb127361a8aea62a148e4bdc7b570/visualisation.png)
+
+![visualisation](uploads/03184bdc46446911a643799bf08e1561/visualisation.png)
