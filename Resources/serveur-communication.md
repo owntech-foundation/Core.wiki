@@ -50,5 +50,4 @@ after installing vs code and platformio and also after cloning the Core project,
 
 for the **serial.cpp** file to be compiled you have to add its path in the **CMakeLists** file 
 
- 
-
+ ![CMakeLists](uploads/be80fabcdb718a8ffa72889e632aa50f/CMakeLists.png)
