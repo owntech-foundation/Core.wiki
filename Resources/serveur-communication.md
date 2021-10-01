@@ -89,7 +89,7 @@ The request that allows the transmission of the converter data is the following:
 `https://emoncms.org/input/postnode=emontx&fulljson{"v1low_V":0.00,"i1low_A":0.00,"v2low_V":0.00,"i2low_A":0.00,"vhigh_V":0.00,"ihigh_A":0.00}&apikey=a073002e932e4eeada4c0bc0627b2324`
 
 So in the **sdkconfig.h** file you have to enter the **SSID** and the **password** of the wifi and also the name of the node that will group the data.
-You also have to enter the host which is the address of the emoncms site and also the url the path to post the data. 
+You also have to enter the **HOST** which is the address of the emoncms site and also the **URL** the path to post the data. 
 
 ![sdkconfig](uploads/f34121faffc0f5fdebf0f326d268b237/sdkconfig.png)
 
@@ -99,5 +99,8 @@ the sdk config file is located in the following path:
 
 **2. Send to Emoncms**
 
+This site allows to supervise the data arriving from ESP by Wifi.
+in first time you have to create an account by clicking on register:
 
+ 
 
