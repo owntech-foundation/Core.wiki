@@ -52,4 +52,4 @@ after installing vs code and platformio and also after cloning the Core project,
 
 
 
-
+![serial_emplacement](uploads/4f9f157937027ebf3bd4bc2de6d50943/serial_emplacement.png)
