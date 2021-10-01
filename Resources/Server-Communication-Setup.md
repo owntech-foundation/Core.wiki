@@ -1,11 +1,13 @@
-**List of steps**
+## **List of steps**
 
-**1. ESP32 and NUCLEO-G474RE communication**
+Here's an overview of the steps needed to setup a server communication between the STM32G474RE and a server running EMONCMS.
 
-Nucleo side (in the zephyr code) :
+#### **1. ESP32 and NUCLEO-G474RE communication**
 
-- installation guide for vs code and platformio : [Getting Started](https://gitlab.laas.fr/owntech/zephyr/-/wikis/Getting%20Started)
-- Clone the Core repository : [https://gitlab.laas.fr/owntech/power-api/core.git]()
+On the nucleo side (in the zephyr code) :
+
+- Check this installation guide to set up VSCode and PlatformIO: [Getting Started](https://gitlab.laas.fr/owntech/zephyr/-/wikis/Getting%20Started)
+- Clone the Core repository: [https://gitlab.laas.fr/owntech/power-api/core.git]()
 - Download **serial.cpp** file: [click here](https://github.com/LibreSolar/charge-controller-firmware/blob/develop/src/ext/serial.cpp)
 - Place the file in the following path
 
