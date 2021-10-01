@@ -36,8 +36,8 @@ Here's an overview of the steps needed to setup a server communication between t
 
 Monitoring with EMONCMS
 
-1. Once the setup is complete you can validate all the variables are visible on the EMONCMS side
-2. Set up a visualization on EMONCMS
+15. Once the setup is complete you can validate all the variables are visible on the EMONCMS side
+16. Set up a visualization on EMONCMS
 
 # **Step by Step**
 
@@ -134,5 +134,15 @@ After login on the left bar click on **inputs** and then **Feed API Help**. ![in
 #### Step 13 and 14
 
 Copy the key that allows either reading and writing or reading only and place it in the **skdconfig.h** file in the ESP side.
+
+![CLE](uploads/51b6a0f3b074e3bb2435b1b2180b002f/CLE.png)
+
+#### Step 15 and 16
+
+Once the setup is complete you can check the list of variables on EMONCMS
+
+![CLE](uploads/51b6a0f3b074e3bb2435b1b2180b002f/CLE.png)
+
+And launch a visualization
 
 ![CLE](uploads/51b6a0f3b074e3bb2435b1b2180b002f/CLE.png)
