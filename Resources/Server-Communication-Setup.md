@@ -1,6 +1,6 @@
 ## **List of steps**
 
-Here's an overview of the steps needed to setup a server communication between the STM32G474RE and a server running EMONCMS. More detailed information for each step is given on section Step-by-step below. 
+Here's an overview of the steps needed to setup a server communication between the STM32G474RE and a server running EMONCMS. More detailed information for each step is given on section Step-by-step below.
 
 ### **ESP32 and NUCLEO-G474RE communication**
 
@@ -9,7 +9,7 @@ Here's an overview of the steps needed to setup a server communication between t
 1. Follow this installation guide to set up VSCode and PlatformIO: [Getting Started](https://gitlab.laas.fr/owntech/zephyr/-/wikis/Getting%20Started)
 2. Clone the Core repository: [https://gitlab.laas.fr/owntech/power-api/core.git]()
 3. Download **serial.cpp** file: [click here](https://github.com/LibreSolar/charge-controller-firmware/blob/develop/src/ext/serial.cpp)
-4. Place the file in the following path
+4. Place the file in the following path and edit it accordingly (details below)
 
 > owntech_can_api\\zephyr\\src
 
@@ -23,8 +23,8 @@ Here's an overview of the steps needed to setup a server communication between t
 
 #### On the ESP32 side :
 
-8. Clone the LibreSoalr Project repository : [https://github.com/LibreSolar/esp32-edge-firmware.git]()
-9. Change the port that allows the loading of the code on the ESP card in the platformio.ini file
+ 8. Clone the LibreSoalr Project repository : [https://github.com/LibreSolar/esp32-edge-firmware.git]()
+ 9. Change the port that allows the loading of the code on the ESP card in the platformio.ini file
 10. Connect the ESP to the Wifi by entering the SSID and the password in the **sdkconfig.h** file
 11. Enter the HOST, URL, and Node_BMS in the **sdkconfig.h** file
 
@@ -36,29 +36,32 @@ Here's an overview of the steps needed to setup a server communication between t
 
 ## **Step by Step**
 
-This section gives detailed step-by-step information to connect a STM32G474RE to an online EMONCMS website through an ESP32. For an overview, please read the previous section. 
+This section gives detailed step-by-step information to connect a STM32G474RE to an online EMONCMS website through an ESP32. For an overview, please read the previous section.
 
 **1. ESP32 and NUCLEO-G474RE communication**
 
-On the Nucleo side (in the zephyr code) :
+### On the Nucleo side (in the zephyr code) :
 
-***Step 4***
+#### **_Steps 1 to 4_**
 
 After installing VSCode, PlatformIO and cloning the Core project (Steps 1, 2 and 3), you will have to:
- 
 
 - download the serial.cpp and place it in the following path **owntech_can_api\\zephyr\\src**,
 - set CONFIG_THINGSET_SERIAL to true to allow execution of the serial.cpp code
 
-The figure below shows on VSCode, the placement of the serial.cpp file (on the left) and the CONFIG_THINGSET_SERIAL set to true (on the right).  
+The figure below shows on VSCode, the placement of the serial.cpp file (on the left) and the CONFIG_THINGSET_SERIAL set to true (on the right).
 
 ![serial_emplacement](uploads/4f9f157937027ebf3bd4bc2de6d50943/serial_emplacement.png)
 
-For the **serial.cpp** file to be compiled you have to add its path in the **CMakeLists.txt** file within the owntech_can_api module. It emplacement is shown in the figure below on the left and the changes to the file are  shown on the right.
+#### Step 5
+
+For the **serial.cpp** file to be compiled you have to add its path in the **CMakeLists.txt** file within the owntech_can_api module. It emplacement is shown in the figure below on the left and the changes to the file are shown on the right.
 
 ![CMakeLists](uploads/be80fabcdb718a8ffa72889e632aa50f/CMakeLists.png)
 
-In the **Kconfig** file you have to define the **THINGSET_SERIAL** configuration, adding the following lines:
+#### Step 6
+
+In the **Kconfig** file you have to define the **THINGSET_SERIAL** configuration, adding the following lines as shown in the figure below.
 
 ```plaintext
 config THINGSET_SERIAL
@@ -68,7 +71,9 @@ config THINGSET_SERIAL
 
 ![Kconfig](uploads/a99602e38e265d15bc351957dcd0ccdb/Kconfig.png)
 
-Finally to be able to transmit the floats through the serial port you have to add the two lines in the prj.conf file:
+#### Step 7
+
+Finally to be able to transmit the floats through the serial port you have to add the two lines in the prj.conf file as shown in the figure below.
 
 ```plaintext
 CONFIG_NEWLIB_LIBC_FLOAT_PRINTF=y
@@ -77,20 +82,24 @@ CONFIG_NEWLIB_LIBC_NANO=n
 
 ![prj.conf](uploads/56f6e7dc36c76f66cf0bf1b09987a936/prj.conf.png)
 
-ESP32 side :
+### On the ESP32 side :
 
-After cloning the **esp32_egde_firmware** project, edit the platformio.ini file and change upload_port to the port number assigned to USB ESP output.
+#### Step 8 and 9
+
+After cloning the **esp32_egde_firmware** project, edit the platformio.ini file and change upload_port to the port number assigned to USB ESP output. The port will vary according to your device, below you will find a method to find it for Windows **(TODO: a method for Linux)**.
 
 ![platformio](uploads/050d8c54e78d2a7eee4f6f40e398eeaa/platformio.png)
 
-The USB port assigned to the ESP can be found in the device manager
+The USB port assigned to the ESP can be found in the device manager as per the image below.
 
 ![port_USB](uploads/7a0805edf8ef3926655e45c9f2b37245/port_USB.png)
+
+#### Step 10
 
 The request that allows the transmission of the converter data is the following:\
 `https://emoncms.org/input/postnode=emontx&fulljson{"v1low_V":0.00,"i1low_A":0.00,"v2low_V":0.00,"i2low_A":0.00,"vhigh_V":0.00,"ihigh_A":0.00}&apikey=a073002e932e4eeada4c0bc0627b2324`
 
-So in the **sdkconfig.h** file you have to enter the **SSID** and the **password** of the wifi and also the name of the node that will group the data. You also have to enter the **HOST** which is the address of the emoncms site and also the **URL** the path to post the data.
+So in the **sdkconfig.h** file you have to enter the **SSID** and the **password** of the wifi and also the name of the node that will group the data. You also have to enter the **HOST** which is the address of the EMONCMS site and also the **URL** the path to post the data.
 
 ![sdkconfig](uploads/f34121faffc0f5fdebf0f326d268b237/sdkconfig.png)
 
