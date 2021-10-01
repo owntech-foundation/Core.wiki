@@ -7,7 +7,7 @@ Nucleo side (in the zephyr code) :
 - installation guide for vs code and platformio : [Getting Started](https://gitlab.laas.fr/owntech/zephyr/-/wikis/Getting%20Started)
 
 - Clone the Core repository : [https://gitlab.laas.fr/owntech/power-api/core.git]()
-- Download **serial.cpp** file: [https://github.com/LibreSolar/charge-controller-firmware/blob/develop/src/ext/serial.cpp]() 
+- Download **serial.cpp** file: [click here](https://github.com/LibreSolar/charge-controller-firmware/blob/develop/src/ext/serial.cpp) 
 - Place the file in the following path 
 > owntech_can_api\zephyr\src
 
@@ -53,5 +53,29 @@ For the **serial.cpp** file to be compiled you have to add its path in the **CMa
  ![CMakeLists](uploads/be80fabcdb718a8ffa72889e632aa50f/CMakeLists.png)
 
 
-In the Kconfig file you have to define the THINGSET_SERIAL configuration, adding the following lines: 
+In the **Kconfig** file you have to define the **THINGSET_SERIAL** configuration, adding the following lines: 
+
+
+```
+config THINGSET_SERIAL
+	bool "Enable OwnTech serial ts application layer"
+	default y
+```
+
+![Kconfig](uploads/a99602e38e265d15bc351957dcd0ccdb/Kconfig.png)
+
+Finally to be able to transmit the floats through the serial port you have to add the two lines in the prj.conf file:
+
+```
+CONFIG_NEWLIB_LIBC_FLOAT_PRINTF=y
+CONFIG_NEWLIB_LIBC_NANO=n 
+```
+
+![prj.conf](uploads/56f6e7dc36c76f66cf0bf1b09987a936/prj.conf.png)
+
+
+ESP32 side :
+
+
+
 
