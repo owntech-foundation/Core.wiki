@@ -48,6 +48,10 @@ after installing vs code and platformio and also after cloning the Core project,
 ![serial_emplacement](uploads/4f9f157937027ebf3bd4bc2de6d50943/serial_emplacement.png)
 
 
-for the **serial.cpp** file to be compiled you have to add its path in the **CMakeLists** file 
+For the **serial.cpp** file to be compiled you have to add its path in the **CMakeLists** file 
 
  ![CMakeLists](uploads/be80fabcdb718a8ffa72889e632aa50f/CMakeLists.png)
+
+
+In the Kconfig file you have to define the THINGSET_SERIAL configuration, adding the following lines: 
+
