@@ -6,7 +6,7 @@ Development Environment
 Technical information
 - [Zephyr modules](https://docs.zephyrproject.org/latest/guides/modules.html)
 - [PlatformIO libraries](https://docs.platformio.org/en/latest/librarymanager/creating.html)
-- [Server libraries](Resources/serveur communication)
+- [Server libraries](Resources/server communication setup)
 
 References
 - [STM32G4 Reference manual](https://www.st.com/content/ccc/resource/technical/document/reference_manual/group0/7c/b0/25/29/1b/a2/42/b2/DM00355726/files/DM00355726.pdf/jcr:content/translations/en.DM00355726.pdf)
