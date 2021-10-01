@@ -43,13 +43,12 @@ ESP32 side :
 
 Nucleo side (in the zephyr code) :
 
-after installing vs code and platformio and also after cloning the Core project, you have to download the serial.cpp and place it in the following path **owntech_can_api\zephyr\src**
+after installing vs code and platformio and also after cloning the Core project, you have to download the serial.cpp and place it in the following path **owntech_can_api\zephyr\src**,and also set CONFIG_THINGSET_SERIAL to true to allow execution of the serial.cpp code 
+
+![serial_emplacement](uploads/4f9f157937027ebf3bd4bc2de6d50943/serial_emplacement.png)
+
+
+for the **serial.cpp** file to be compiled you have to add its path in the **CMakeLists** file 
 
  
 
-
-
-
-
-
-![serial_emplacement](uploads/4f9f157937027ebf3bd4bc2de6d50943/serial_emplacement.png)
