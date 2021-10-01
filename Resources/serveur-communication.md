@@ -76,6 +76,14 @@ CONFIG_NEWLIB_LIBC_NANO=n
 
 ESP32 side :
 
+After cloning the **esp32_egde_firmware** project, edit the platformio.ini file and change upload_port to the port number assigned to USB ESP output.
+
+![platformio](uploads/050d8c54e78d2a7eee4f6f40e398eeaa/platformio.png)
+
+The USB port assigned to the ESP can be found in the device manager 
+
+![port_USB](uploads/7a0805edf8ef3926655e45c9f2b37245/port_USB.png)
 
 
-
+The request that allows the transmission of the converter data is the following:  
+`https://emoncms.org/input/post?node=emontx&fulljson={"v1low_V":0.00,"i1low_A":0.00,"v2low_V":0.00,"i2low_A":0.00,"vhigh_V":0.00,"ihigh_A":0.00}&apikey=a073002e932e4eeada4c0bc0627b2324`
