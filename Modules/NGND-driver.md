@@ -16,7 +16,7 @@ Finally, the driver can be use to change the switch state using the following fu
 ```c
 void ngnd_set(const struct device* dev, int value);
 ```
-With `value` either 0 or 1.
+With `dev` being the driver structure obtained previously, and `value` either 0 or 1.
 
 ## Example
 
