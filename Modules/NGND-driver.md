@@ -10,7 +10,7 @@ To change the state of the Neutral-Ground switch using the NGND driver, the `ngn
 ```
 Then, the driver structure has to be obtained from Zephyr using the following function:
 ```c
-const struct device* ngnd_driver = device_get_binding(NGND_LABEL);
+const struct device* ngnd_driver = device_get_binding(NGND_DEVICE);
 ```
 Finally, the driver can be use to change the switch state using the following function:
 ```c
