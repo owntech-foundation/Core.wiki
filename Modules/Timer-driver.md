@@ -31,10 +31,13 @@ The `timer_config()` function takes a parameter which is a configuration structu
 ```c
 struct timer_config_t
 {
+	// Mode selection
 	uint32_t         timer_enable_irq     : 1;
 	uint32_t         timer_enable_encoder : 1;
+	// IRQ mode configuration
 	timer_callback_t timer_irq_callback;
 	uint32_t         timer_irq_t_usec;
+	// Encoder mode configuration
 	pin_mode_t       timer_enc_pin_mode;
 };
 ```
@@ -44,6 +47,7 @@ This structure is used to configure the timer function. Two modes are available:
 
 To select either of these modes, set the appropriate `timer_enable_***` member of the structure to `1`, and the other to `0`.
 **NOTE: behavior is undefined if both modes are enabled.**
+
 
 ### IRQ mode
 **NOTE: this mode is currently only supported by timer 6 and timer 7.**
