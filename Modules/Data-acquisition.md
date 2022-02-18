@@ -37,15 +37,19 @@ To use this module, you frst have to specify the configuration you want for the 
 
 To get acquired data, call one of the `dataAcquisition.get***RawValues()`.
 
-# Configuration
+# API
+
+## Configuration
+
+### Error codes
 
 Error codes can be returned by the configuration functions. Errors are defined in [this file](https://gitlab.laas.fr/owntech/power-api/core/-/blob/main/zephyr/modules/owntech_data_acquisition/zephyr/public_api/data_acquisition_error_codes.h). When developing an application, always check the functions return value for error codes. Configurations functions return `NOERROR` (`0`) if they went well, otherwise they will return one of these values:
 
 * `ECHANNOTFOUND` (`-1`) **Channel not found**: you tried to enable a channel that does not exist for this ADC.
 * `EALREADYSTARTED` (`-2`) **Already started**: you tried to call a configuration function after the module has been started.
-* <span dir="">`ECHANUNCONF`</span> (`-3`) **Channel unconfigured:**  you called the start function without configuring any channel first.
+* <span dir="">`ECHANUNCONF`</span> (`-3`) **Channel unconfigured:** you called the start function without configuring any channel first.
 
-## Configuring the module
+### Configuring the module
 
 **TODO**
 
