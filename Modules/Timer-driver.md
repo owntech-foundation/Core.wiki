@@ -27,6 +27,8 @@ Using this pointer, the user is able to interact with the driver functions. The 
 
 ## timer_config()
 
+TODO: OUTDATED
+
 The `timer_config()` function takes a parameter which is a configuration structure, defined as follows:
 ```c
 struct timer_config_t
@@ -46,6 +48,7 @@ The `timer_start()` function is used to start the timer. It takes as a parameter
 Finally, the `timer_get_count()` function can be called to read the current value of the timer counter.
 
 ## Example
+TODO: OUTDATED
 
 ```c
 #include "timer.h"
