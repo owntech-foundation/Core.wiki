@@ -4,7 +4,7 @@
 
 # Driver capabilities
 
-The Timer driver module allows you to control a timer on the STM32 G4 board. Currently, only Timer 6 and 7 are supported.
+The Timer driver module allows you to control a timer on the STM32 G4 board. Currently, only Timers 4, 6 and 7 are supported.
 
 The following functions are provided by the Timer driver module:
 - `void timer_config(const struct device* dev, const struct timer_config_t* config)`
@@ -18,11 +18,9 @@ To use the Timer driver module, you have to include `"timer.h"` in your source f
 ```c
 #include "timer.h"
 ```
-Zephyr uses device-tree macros to interact with drivers. The correct macro must be declared and used to obtain a pointer to the driver structure from Zephyr:
+To interact with the drivers, one must obtain a pointer to the driver structure from Zephyr:
 ```c
-#define TIMER6_LABEL DT_PROP(DT_NODELABEL(timers6), label)
-
-const struct device* timer6 = device_get_binding(TIMER6_LABEL);
+const struct device* timer6 = device_get_binding(TIMER6_DEVICE);
 ```
 
 Using this pointer, the user is able to interact with the driver functions. The pointer must be provided as first argument of all driver-related functions.
@@ -52,8 +50,6 @@ Finally, the `timer_get_count()` function can be called to read the current valu
 ```c
 #include "timer.h"
 
-#define TIMER6_LABEL DT_PROP(DT_NODELABEL(timers6), label)
-
 static const struct device* timer6 = NULL;
 
 static void user_defined_isr()
@@ -63,7 +59,7 @@ static void user_defined_isr()
 
 void main(void)
 {
-	timer6 = device_get_binding(TIMER6_LABEL);
+	timer6 = device_get_binding(TIMER6_DEVICE);
 
 	struct timer_config_t timer_cfg =
 	{
