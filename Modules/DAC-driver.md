@@ -180,7 +180,7 @@ A channel can be started **after** its initial configuration has been made, usin
 
 void configure_dac1()
 {
-	const struct device* dac1 = device_get_binding(DAC1_LABEL);
+	const struct device* dac1 = device_get_binding(DAC1_DEVICE);
 
 	dac_function_config_t function_config =
 	{
