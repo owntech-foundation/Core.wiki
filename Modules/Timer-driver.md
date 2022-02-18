@@ -76,9 +76,9 @@ The `timer_start()` function is used to start the timer. The timer must have bee
 
 Finally, the `timer_get_count()` function can be called to read the current value of the timer counter.
 
-## Example
+## Examples
 
-TODO: OUTDATED
+### IRQ mode
 
 ```c
 #include "timer.h"
@@ -94,14 +94,41 @@ void main(void)
 {
 	timer6 = device_get_binding(TIMER6_DEVICE);
 
-	struct timer_config_t timer_cfg =
-	{
-		.timer_enable_irq = 1,
-		.timer_callback   = user_defined_isr
-	};
+	struct timer_config_t timer_cfg = {0};
+
+	timer_cfg.timer_enable_irq = 1;
+	timer_cfg.timer_callback   = user_defined_isr;
+	timer_cfg.timer_irq_t_usec = 50;
+
 	timer_config(timer6, &timer_cfg);
 
-	timer_start(timer6, 50); // user_defined_isr() will be called every 50 µs
+	timer_start(timer6); // user_defined_isr() will be called every 50 µs
+}
+```
+
+### Encoder mode
+
+```c
+#include "timer.h"
+
+void main(void)
+{
+	static const struct device* timer4 = device_get_binding(TIMER4_DEVICE);
+
+	struct timer_config_t timer_cfg = {0};
+
+	timer_cfg.timer_enable_encoder = 1;
+	timer_cfg.timer_enc_pin_mode   = pull_up;
+
+	timer_config(timer4, &timer_cfg);
+
+	timer_start(timer4);
+
+	while(1)
+	{
+		uint32_t position = timer_get_count(timer4);
+		// ...
+	}
 }
 ```
 
@@ -114,5 +141,3 @@ The only difference with a Zephyr driver would be that it explicitly and individ
 # Enabling or disabling the module
 
 The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_TIMER_DRIVER=n` in `prj.conf` to prevent the driver from loading.
-
-Do not disable the module if you're using the Quick Start library as it makes use to Timer 6.
