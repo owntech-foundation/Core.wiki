@@ -6,7 +6,7 @@
 
 **NOTE: Temperature sensor implementation is still under development, do not use this channel for now.**
 
-The Data acquisition module initializes the ADCs and DMAs to perform periodic acquisitions of the power converters sensors, and dispatches them in per-channel buffers.
+The Data acquisition module initializes the ADCs and DMAs to perform periodic acquisitions of the power converters sensors, and dispatches them in per-channel buffers that can be read by the user.
 
 To use the Data Acquisition module, just include `DataAcquisition.h` in your source file. From there, a `dataAcquisition` object can be used to interact with the module.
 
@@ -27,13 +27,13 @@ Functions to obtain acquired data:
 * `uint16_t* dataAcquisition.getIHighRawValues(uint32_t& number_of_values_acquired)`
 * `uint16_t* dataAcquisition.getTempSensorRawValues(uint32_t& number_of_values_acquired)`
 
-TODO: Conversion functons; quick access functions.
+TODO: Conversion functions; quick access functions.
 
 An additional function is also available:
 
 - `const char* dataAcquisition.getChannelName(uint8_t adc_number, uint8_t channel_rank)`
 
-To use this module, you frst have to specify the configuration you want for the ADCs using the configuration functions. After configuration has been done, you can start the module by calling `dataAcquisition.start()`.
+To use this module, you first have to specify the configuration you want for the ADCs using the configuration functions. After configuration has been done, you can start the module by calling `dataAcquisition.start()`.
 
 To get acquired data, call one of the `dataAcquisition.get***RawValues()`.
 
