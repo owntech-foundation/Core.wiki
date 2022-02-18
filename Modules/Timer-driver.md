@@ -8,7 +8,7 @@ The Timer driver module allows you to control a timer on the STM32 G4 board. Cur
 
 The following functions are provided by the Timer driver module:
 - `void timer_config(const struct device* dev, const struct timer_config_t* config)`
-- `void timer_start(const struct device* dev, uint32_t t_usec)`
+- `void timer_start(const struct device* dev)`
 - `uint32_t timer_get_count(const struct device* dev)`
 
 # How to use
@@ -27,27 +27,57 @@ Using this pointer, the user is able to interact with the driver functions. The 
 
 ## timer_config()
 
-TODO: OUTDATED
-
 The `timer_config()` function takes a parameter which is a configuration structure, defined as follows:
 ```c
 struct timer_config_t
 {
-	uint32_t         timer_enable_irq : 1;
-	timer_callback_t timer_callback;
+	uint32_t         timer_enable_irq     : 1;
+	uint32_t         timer_enable_encoder : 1;
+	timer_callback_t timer_irq_callback;
+	uint32_t         timer_irq_t_usec;
+	pin_mode_t       timer_enc_pin_mode;
 };
 ```
-This structure is used to configure the callback function called when the timer times out.
+This structure is used to configure the timer function. Two modes are available:
+- `irq mode`: periodically call a user-defined function.
+- `encoder mode`: timer is used to read an external incremental encored
+
+To select either of these modes, set the appropriate `timer_enable_***` member of the structure to `1`, and the other to `0`.
+**NOTE: behavior is undefined if both modes are enabled.**
+
+### IRQ mode
+**NOTE: this mode is currently only supported by timer 6 and timer 7.**
+
+In IRQ mode, user has to define both `timer_irq_callback` and `timer_irq_t_usec`. The other members of the structure are ignored.
+- `timer_irq_callback`: fill with a pointer to a void(void) function. This function will be called on timer timeout.
+- `timer_irq_t_usec`: set the period of the timer timeout in µs. The value must be in range 2 to 6553.
+
+### Encoder mode
+**NOTE: this mode is currently only supported by timer 4.**
+
+In encoder mode, user has to define `timer_enc_pin_mode`. The other members of the structure are ignored.
+
+`timer_enc_pin_mode` defines the mode of the GPIO pin, and must be set to a value of the following enum:
+```c
+typedef enum
+{
+	no_pull,
+	pull_up,
+	pull_down
+} pin_mode_t;
+```
+To set this parameter appropriately, refer to your encoder documentation.
 
 ## timer_start()
 
-The `timer_start()` function is used to start the timer. It takes as a parameter the duration of the timer, in µs. The allowed values for duration is an integer within range [ 1 : 6553 ].
+The `timer_start()` function is used to start the timer. The timer must have been configured first using the `timer_config()` function.
 
 ## timer_get_count()
 
 Finally, the `timer_get_count()` function can be called to read the current value of the timer counter.
 
 ## Example
+
 TODO: OUTDATED
 
 ```c
