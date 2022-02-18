@@ -27,7 +27,7 @@ static const struct device* ngnd_driver = NULL;
 
 void init()
 {
-  ngnd_driver = device_get_binding(NGND_LABEL);
+  ngnd_driver = device_get_binding(NGND_DEVICE);
 }
 
 void enable_ngnd()
