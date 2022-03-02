@@ -9,6 +9,10 @@ This module provides an easy-to-use, usage-based API to use peripherals by autom
 * LED
 * Incremental encoder
 
+Moreover, the library automatically sets up static configuration required by the OwnTech board. The following configuration is applied:
+* VREFBUF is set to 2.048V
+* DAC 2 is set to output a 1.024V on PA6
+
 # API
 
 TODO
