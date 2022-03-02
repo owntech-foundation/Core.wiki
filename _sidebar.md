@@ -16,9 +16,6 @@
   - Modules under test
     - [CAN API](Modules/CAN%20API)
 - [OwnTech Power API Libraries](OwnTech%20Power%20API%20Libraries)
-  - [OPALIB Quick Start](https://gitlab.laas.fr/owntech/power-api/opalib-quick-start/-/wikis/home)
-  - [OPALIB PID Voltage mode](https://gitlab.laas.fr/owntech/power-api/opalib-pid/-/wikis/home)
-  - [OPALIB PID Current mode](https://gitlab.laas.fr/owntech/power-api/opalib-pid-current-mode/-/wikis/home)
 - [Contributing to OwnTech](Contibuting%20guidelines)
   - [Contributing using git](Contributing%20using%20git)
 - [Additional resources](Additional%20resources)
