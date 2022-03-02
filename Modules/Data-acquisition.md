@@ -6,7 +6,7 @@
 
 **NOTE: Temperature sensor implementation is still under development, do not use this channel for now.**
 
-The Data acquisition module initializes the ADCs and DMAs to perform periodic acquisitions of the power converters sensors, and dispatches them in per-channel buffers that can be read by the user.
+The Data acquisition module initializes the ADCs and DMAs to perform periodic acquisitions of the power converters sensors, and dispatches them in per-channel buffers that can be read by the user. The module also provides function to convert the raw values acquired by the sensors into values in the adequate unit.
 
 To use the Data Acquisition module, just include `DataAcquisition.h` in your source file. From there, a `dataAcquisition` object can be used to interact with the module.
 
@@ -15,9 +15,10 @@ Configuration functions provided by this module:
 - `int8_t dataAcquisition.setAdc12DualMode(uint8_t dual_mode)`
 - `int8_t dataAcquisition.configureAdcChannels(uint8_t adc_number, const char* channel_list[], uint8_t channel_count)`
 - `int8_t dataAcquisition.configureAdcTriggerSource(uint8_t adc_number, uint32_t trigger_source)`
+- <span dir="">`int8_t configureAdcDefaultAllMeasurements()`</span>
 - `int8_t dataAcquisition.start()`
 
-Functions to obtain acquired data:
+Functions to obtain raw acquired data:
 
 * `uint16_t* dataAcquisition.getV1LowRawValues(uint32_t& number_of_values_acquired)`
 * `uint16_t* dataAcquisition.getV2LowRawValues(uint32_t& number_of_values_acquired)`
@@ -37,6 +38,18 @@ To use this module, you first have to specify the configuration you want for the
 
 To get acquired data, call one of the `dataAcquisition.get***RawValues()`.
 
+# Default configuration
+
+By default the configuration is:
+
+* ADC 1 and ADC 2 are not in dual-mode.
+* Trigger sources are
+  * HRTIM1 for ADC 1
+  * HRTIM1 for ADC 2
+  * Software for ADC 3
+
+All these configurations can be changed using the adequate configuration functions. Channels have to be manually configured, although the quick configuration function `configureAdcDefaultAllMeasurements()` can be used to select all channels for acquisition. See details below.
+
 # API
 
 ## Configuration
@@ -51,7 +64,22 @@ Error codes can be returned by the configuration functions. Errors are defined i
 
 ### Configuring the module
 
+#### Quick configuration
+
+For quick configuration, just call `configureAdcDefaultAllMeasurements()` on the `dataAcquisition` object.This will configure the following channels:
+
+* ADC 1 will acquire tensions  (`v1_low`, `v2_low` and `v_high`)
+* ADC 2 will acquire currents (`i1_low`, `i2_low` and `i_high`)
+
+#### Custom configuration
+
 **TODO**
+
+Available functions:
+
+* `int8_t dataAcquisition.setAdc12DualMode(uint8_t dual_mode)`
+* `int8_t dataAcquisition.configureAdcChannels(uint8_t adc_number, const char* channel_list[], uint8_t channel_count)`
+* `int8_t dataAcquisition.configureAdcTriggerSource(uint8_t adc_number, uint32_t trigger_source)`
 
 Please refer to `dataAcquisition.h` while this section is being built.
 
