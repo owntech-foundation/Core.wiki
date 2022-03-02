@@ -13,7 +13,6 @@
     - [HRTIM](Modules/HRTIM%20driver)
     - [NGND](Modules/NGND%20driver)
     - [Timer](Modules/Timer%20driver)
-    - [Vrefbuf](Modules/VREFBUF%20driver)
   - Modules under test
     - [CAN API](Modules/CAN%20API)
 - [OwnTech Power API Libraries](OwnTech%20Power%20API%20Libraries)
