@@ -2,7 +2,12 @@
 
 # Overview
 
-TODO
+This module provides an easy-to-use, usage-based API to use peripherals by automatically configuring lower level drivers. It provides an interface for the following peripherals:
+
+* DAC
+* NGND
+* LED
+* Incremental encoder
 
 # API
 
