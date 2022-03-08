@@ -17,7 +17,54 @@ Moreover, the library automatically sets up static configuration required by the
 
 # API
 
-TODO
+## ADC
+- `void dataAcquisition.setAdc12DualMode(uint8_t dual_mode)`
+- `int8_t dataAcquisition.configureAdcChannels(uint8_t adc_number, const char* channel_list[], uint8_t channel_count)`
+- `void dataAcquisition.configureAdcTriggerSource(uint8_t adc_number, uint32_t trigger_source)`
+- `void configureAdcDefaultAllMeasurements()`
+
+## DAC
+- `void initDac1Dac3CurrentMode()`
+
+## NGND
+- `void setNgndOn()`
+- `void setNgndOff()`
+
+## LED
+- `void setLedOn()`
+- `void setLedOff()`
+- `void setLedToggle()`
+
+## Incremental Encoder
+- `void startLoggingIncrementalEncoder()`
+- `uint32_t getIncrementalEncoderValue()`
+
+## Power converter
+- `void initInterleavedBuckMode()`
+- `void initInterleavedBoostMode()`
+- `void initFullBridgeBuckMode()`
+- `void initFullBridgeBoostMode()`
+- `void initIndependentMode(bool leg1_buck_mode, bool leg2_buck_mode)`
+
+- `void setInterleavedDutyCycle(float32_t duty_cycle)`
+- `void setFullBridgeDutyCycle(float32_t duty_cycle)`
+- `void setLeg1DutyCycle(float32_t duty_cycle)`
+- `void setLeg2DutyCycle(float32_t duty_cycle)`
+
+- `void setInterleavedOn()`
+- `void setFullBridgeOn()`
+- `void setLeg1On()`
+- `void setLeg2On()`
+
+- `void setInterleavedOff()`
+- `void setFullBridgeOff()`
+- `void setLeg1Off()`
+- `void setLeg2Off()`
+
+## Extra UART
+- `void extraUartInit()`
+- `char extraUartReadChar()`
+- `void extraUartWriteChar(char data)`
 
 # Module enable and dependencies
 
@@ -29,3 +76,4 @@ When enabled, this module requires the following modules to be enabled:
 * OWNTECH_NGND_DRIVER
 * OWNTECH_TIMER_DRIVER
 * OWNTECH_HRTIM_DRIVER
+* OWNTECH_DATA_ACQUISITION
