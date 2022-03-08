@@ -7,6 +7,7 @@
   - User-level API modules
     - [Data acquisition](Modules/Data%20acquisition)
     - [Hardware configuration](Modules/Hardware%20configuration)
+    - [Scheduling](Modules/Scheduling)
   - Driver modules
     - [Comparator](Modules/Comparator%20driver)
     - [DAC](Modules/DAC%20driver)
