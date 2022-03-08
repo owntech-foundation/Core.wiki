@@ -40,22 +40,26 @@ Moreover, the library automatically sets up static configuration required by the
 - `uint32_t getIncrementalEncoderValue()`
 
 ## Power converter
+Initialization functions:
 - `void initInterleavedBuckMode()`
 - `void initInterleavedBoostMode()`
 - `void initFullBridgeBuckMode()`
 - `void initFullBridgeBoostMode()`
 - `void initIndependentMode(bool leg1_buck_mode, bool leg2_buck_mode)`
 
+Duty cycle functions:
 - `void setInterleavedDutyCycle(float32_t duty_cycle)`
 - `void setFullBridgeDutyCycle(float32_t duty_cycle)`
 - `void setLeg1DutyCycle(float32_t duty_cycle)`
 - `void setLeg2DutyCycle(float32_t duty_cycle)`
 
+On functions:
 - `void setInterleavedOn()`
 - `void setFullBridgeOn()`
 - `void setLeg1On()`
 - `void setLeg2On()`
 
+Off functions:
 - `void setInterleavedOff()`
 - `void setFullBridgeOff()`
 - `void setLeg1Off()`
@@ -70,8 +74,9 @@ Moreover, the library automatically sets up static configuration required by the
 
 This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_HARDWARE_CONFIGURATION=n` in `prj.conf` to prevent the module from loading.
 
-When enabled, this module requires the following modules to be enabled:
+WARNING: Disabling this module will turn off the automatic configuration required for proper calibration of the OwnTech Power Converter board. Only proceed if you know what you're doing, or you're working on a different board.
 
+When enabled, this module requires the following modules to be enabled:
 * OWNTECH_DAC_DRIVER
 * OWNTECH_NGND_DRIVER
 * OWNTECH_TIMER_DRIVER
