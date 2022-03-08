@@ -28,3 +28,4 @@ When enabled, this module requires the following modules to be enabled:
 * OWNTECH_DAC_DRIVER
 * OWNTECH_NGND_DRIVER
 * OWNTECH_TIMER_DRIVER
+* OWNTECH_HRTIM_DRIVER
