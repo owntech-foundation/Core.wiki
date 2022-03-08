@@ -9,6 +9,7 @@
     - [Hardware configuration](Modules/Hardware%20configuration)
     - [Scheduling](Modules/Scheduling)
   - Driver modules
+    - [ADC](Modules/ADC%20driver)
     - [Comparator](Modules/Comparator%20driver)
     - [DAC](Modules/DAC%20driver)
     - [HRTIM](Modules/HRTIM%20driver)
