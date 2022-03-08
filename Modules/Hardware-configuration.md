@@ -77,8 +77,8 @@ This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH
 WARNING: Disabling this module will turn off the automatic configuration required for proper calibration of the OwnTech Power Converter board. Only proceed if you know what you're doing, or you're working on a different board.
 
 When enabled, this module requires the following modules to be enabled:
+* OWNTECH_ADC_DRIVER
 * OWNTECH_DAC_DRIVER
 * OWNTECH_NGND_DRIVER
 * OWNTECH_TIMER_DRIVER
 * OWNTECH_HRTIM_DRIVER
-* OWNTECH_DATA_ACQUISITION
