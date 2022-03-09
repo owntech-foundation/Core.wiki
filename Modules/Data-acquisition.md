@@ -6,13 +6,14 @@
 
 **NOTE: Temperature sensor implementation is still under development, do not use this channel for now.**
 
-The Data acquisition module uses DMAs to store the ADCs acquisitions of the power converters sensors, and dispatches them in per-channel buffers that can be read by the user. The module also provides functions to convert the raw values acquired by the sensors into values in the adequate unit.
+The Data acquisition module configures the DMAs to store the ADCs acquisitions of the power converters sensors, and dispatches them in per-channel buffers that can be read by the user. The module also provides functions to convert the raw values acquired by the sensors into values in the adequate unit.
 
-To use the Data Acquisition module, just include `DataAcquisition.h` in your source file. From there, a `dataAcquisition` object can be used to interact with the module.
+To use the Data Acquisition module, include `DataAcquisition.h` in your source file. From there, a `dataAcquisition` object can be used to interact with the module.
 
-To use this module, you first have to configure the ADCs using the [Hardware Configuration](Modules/Hardware configuration) module. After configuration has been done, you can start the module by calling `dataAcquisition.start()`.
+Before starting this module, you first have to [configure the ADCs](#Configuration). After configuration has been done, you can start the module by calling `dataAcquisition.start()`.
 
-_NOTE: The ADCs configuration can also be done directly using the [ADC Driver module](Modules/ADC driver) if you require more advanced tweaking._ 
+## Available functions list
+_Plase refer to the [API section](#API) below for details on how to use these functions._
 
 Start function:
 
@@ -58,9 +59,11 @@ Functions to tweak the conversion parameters:
 * `setIHighParameters(float32_t gain, float32_t offset)`
 * `setTemperatureParameters(float32_t gain, float32_t offset)`
 
-# Default configuration
+# Configuration
 
-By default the configuration is:
+## Default configuration
+
+By default the ADC configuration is:
 
 * ADC 1 and ADC 2 are not in dual-mode.
 * Trigger sources are
@@ -68,68 +71,44 @@ By default the configuration is:
   * HRTIM1 for ADC 2
   * Software for ADC 3
 
-All these default configurations can be changed using the configuration functions of the Hardware Configuration module or the ADC module.Channels have to be manually configured, although the quick configuration function `hwConfig.configureAdcDefaultAllMeasurements()` can be used to select all channels for acquisition. See details below.
+All these default configurations can be changed using the configuration functions of the [Hardware Configuration module](Modules/Hardware configuration) or the ADC module.
 
-# API
-
-## Configuration
-
-### Error codes
-
-Error codes can be returned by the configuration functions. Errors are defined in [this file](https://gitlab.laas.fr/owntech/power-api/core/-/blob/main/zephyr/modules/owntech_data_acquisition/zephyr/public_api/data_acquisition_error_codes.h). When developing an application, always check the functions return value for error codes. Configurations functions return `NOERROR` (`0`) if they went well, otherwise they will return one of these values:
-
-* `ECHANNOTFOUND` (`-1`) **Channel not found**: you tried to enable a channel that does not exist for this ADC.
-
-### Configuring the module
-
-#### Quick configuration
-
-For quick configuration, just call `configureAdcDefaultAllMeasurements()` on the `hwConfig` object. This will configure the following channels:
-
+ADC channels have to be manually configured, but the quick configuration function `hwConfig.configureAdcDefaultAllMeasurements()` can be used to select all channels for acquisition. The quick configuration sets the following channels:
 * ADC 1 will acquire tensions (`v1_low`, `v2_low` and `v_high`)
 * ADC 2 will acquire currents (`i1_low`, `i2_low` and `i_high`)
 
+Refer to the [Hardware Configuration module](Modules/Hardware configuration) documentation for more details about ADC configuration.
+
+_NOTE: The ADCs configuration can also be done directly using the [ADC Driver module](Modules/ADC driver) if you require more advanced tweaking._
+
+# API
+
 ## Starting the module
 
-When all ADC configuration has been done, you can call `dataAcquisition.start()` to start the module.
+When [ADC configurations](#Configuration) has been performed, you can call `dataAcquisition.start()` to start the module.
 
 It is advised to only call the start function once all other modules initializations have been proceed to (e.g. at the end of the `main()`), as it will immediately start the ADCs and begin collect data.
 
+_Note: After module is started, it is not possible to change the ADC configuration any more._
+
 ## Obtaining values
 
-TODO
-
 ### Raw values
-
-TODO
-
-### Conversion functions
-
 TODO
 
 ### Quick access: obtain converted last acquired value
-
 TODO
 
-# Available channels
+## Data conversion
 
-Allowed values for the functions parameters are the channel numbers.
+### Conversion functions
+TODO
 
-There are currently 6 channels that can be acquired by either ADC 1 or ADC 2, and 1 channel that is acquired by ADC 3.
-| Channel name | Pin | ADC | Channel |
-|--------------|-----|-----|---------|
-| I1_LOW | PA1 | 1/2 | 2 |
-| I2_LOW | PC1 | 1/2 | 7 |
-| I_HIGH | PC2 | 1/2 | 8 |
-| V1_LOW | PA0 | 1/2 | 1 |
-| V2_LOW | PC0 | 1/2 | 6 |
-| V_HIGH | PC3 | 1/2 | 9 |
-| TEMP_SENSOR | PB1 | 3 | 1 |
+### Conversion settings edition
 
 # Module enabling and dependencies
 
 This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_DATA_ACQUISITION=n` in `prj.conf` to prevent the module from loading.
 
-When enabled, this module requires the following module to be enabled:
-
+When enabled, this module requires the following module to also be enabled:
 * OWNTECH_ADC_DRIVER
