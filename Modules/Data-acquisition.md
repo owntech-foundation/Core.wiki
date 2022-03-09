@@ -10,9 +10,9 @@ The Data acquisition module uses DMAs to perform store the ADCs acquisitions of 
 
 To use the Data Acquisition module, just include `DataAcquisition.h` in your source file. From there, a `dataAcquisition` object can be used to interact with the module.
 
-To use this module, you first have to configure the ADCs using the Hardware Configuration module. After configuration has been done, you can start the module by calling `dataAcquisition.start()`.
+To use this module, you first have to configure the ADCs using the [Hardware Configuration](Modules/Hardware configuration) module. After configuration has been done, you can start the module by calling `dataAcquisition.start()`.
 
-_NOTE: The ADCs configuration can also be done directly using the ADC Driver module if you require more advanced tweaking._ 
+_NOTE: The ADCs configuration can also be done directly using the [ADC Driver module](Modules/ADC driver) if you require more advanced tweaking._ 
 
 Start function:
 
