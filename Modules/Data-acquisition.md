@@ -89,12 +89,23 @@ It is advised to only call the start function once all other modules initializat
 _Note: After module is started, it is not possible to change the ADC configuration any more._
 
 ## Obtaining values
+There are two ways of accessing the measures: the raw access that allows you to obtain all values and manage them manually, and the quick access that is easier to use but doesn't give you access to all values.
+
+**WARNING: both ways of accessing the values are incompatible as quick access functions will clear the internal buffers. For each channel, choose one way of accessing the data and stick to it. Different channels are independent and can be managed differently.**
 
 ### Raw values
-TODO
+To acquire raw values, use the `uint16_t* dataAcquisition.get***RawValues(uint32_t& number_of_values_acquired)` functions.
+
+These functions take a `uint32_t` parameter and return a pointer to a `uint16_t` buffer. The parameter value will be updated to indicate the number of values that are available in the buffer. If the value is 0, then do not try to access the buffer as it may be `nullptr`.
+
+The returned buffer can be used as an array with valid indexes ranging from `0` to `number_of_values_acquired-1`. The buffer contains all values acquired since the previous call of the same function. Values are stored in the buffer in the order they were acquired, the oldest ones at the beginning of the buffer and the latest ones at the end. Values stored in the buffer are raw, meaning they have to be converted using [conversion functions](#conversion functions).
+
+**WARNING: When calling `dataAcquisition.getXXXRawValues()`, any buffer previously returned by the same function is invalidated, and accessing it will return random values. However, buffers returned by another `dataAcquisition.getYYYRawValues()` function are not affected. If you require to keep trace of the values through multiple calls of the same function, you have to copy these values to another location.**
 
 ### Quick access: obtain converted last acquired value
-TODO
+To directly acquire the latest value of a channel, already converted to the relevant unit (Volts, Amperes or Celsius degrees), you can use the `float32_t get***()` functions. However, this interface will only give you access to the latest value of a channel, disregarding all other values that may have been acquired between two calls of the functions.
+
+Theses functions are guaranteed to return a value except for the init stage where value `-1000` is returned if no acquisition have been performed yet since the start of the ADCs or if data acquisition have not been started yet.
 
 ## Data conversion
 
