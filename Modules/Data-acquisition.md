@@ -82,7 +82,7 @@ _NOTE: The ADCs configuration can also be done directly using the [ADC Driver mo
 
 ## Starting the module
 
-When [ADC configurations](#configuration) has been performed, you can call `dataAcquisition.start()` to start the module.
+After [ADC configurations](#configuration) has been performed, you can call `dataAcquisition.start()` to start the module.
 
 It is advised to only call the start function once all other modules initializations have been proceed to (e.g. at the end of the `main()`), as it will immediately start the ADCs and begin collect data.
 
@@ -105,7 +105,7 @@ The returned buffer can be used as an array with valid indexes ranging from `0` 
 ### Quick access: obtain converted last acquired value
 To directly acquire the latest value of a channel, already converted to the relevant unit (Volts, Amperes or Celsius degrees), you can use the `float32_t get***()` functions. However, this interface will only give you access to the latest value of a channel, disregarding all other values that may have been acquired between two calls of the functions.
 
-Theses functions are guaranteed to return a value except for the init stage where value `-1000` is returned if no acquisition have been performed yet since the start of the ADCs or if data acquisition have not been started yet.
+Theses functions are guaranteed to return a value except for the init stage where value `-1000` is returned if no acquisition have been performed yet since the start of the ADCs or if data acquisition has not been started yet.
 
 ## Data conversion
 
