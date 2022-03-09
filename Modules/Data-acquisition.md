@@ -6,7 +6,7 @@
 
 **NOTE: Temperature sensor implementation is still under development, do not use this channel for now.**
 
-The Data acquisition module uses DMAs to perform store the ADCs acquisitions of the power converters sensors, and dispatches them in per-channel buffers that can be read by the user. The module also provides functions to convert the raw values acquired by the sensors into values in the adequate unit.
+The Data acquisition module uses DMAs to store the ADCs acquisitions of the power converters sensors, and dispatches them in per-channel buffers that can be read by the user. The module also provides functions to convert the raw values acquired by the sensors into values in the adequate unit.
 
 To use the Data Acquisition module, just include `DataAcquisition.h` in your source file. From there, a `dataAcquisition` object can be used to interact with the module.
 
@@ -57,8 +57,6 @@ Functions to tweak the conversion parameters:
 * `setVHighParameters(float32_t gain, float32_t offset)`
 * `setIHighParameters(float32_t gain, float32_t offset)`
 * `setTemperatureParameters(float32_t gain, float32_t offset)`
-
-To get acquired data, call one of the `dataAcquisition.get***RawValues()`.
 
 # Default configuration
 
