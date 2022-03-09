@@ -61,10 +61,7 @@ Functions to tweak the conversion parameters:
 
 # Configuration
 
-## Default configuration
-
 By default the ADC configuration is:
-
 * ADC 1 and ADC 2 are not in dual-mode.
 * Trigger sources are
   * HRTIM1 for ADC 1
