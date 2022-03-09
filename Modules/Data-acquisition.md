@@ -96,23 +96,26 @@ There are two ways of accessing the measures: the raw access that allows you to 
 ### Raw values
 To acquire raw values, use the `uint16_t* dataAcquisition.get***RawValues(uint32_t& number_of_values_acquired)` functions.
 
-These functions take a `uint32_t` parameter and return a pointer to a `uint16_t` buffer. The parameter value will be updated to indicate the number of values that are available in the buffer. If the value is 0, then do not try to access the buffer as it may be `nullptr`.
+These functions take a `uint32_t` parameter and return a pointer to a `uint16_t` buffer. The parameter value will be updated to indicate the number of values that are available in the buffer. If the value is 0, do not try to access the buffer as it may be `nullptr`.
 
-The returned buffer can be used as an array with valid indexes ranging from `0` to `number_of_values_acquired-1`. The buffer contains all values acquired since the previous call of the same function. Values are stored in the buffer in the order they were acquired, the oldest ones at the beginning of the buffer and the latest ones at the end. Values stored in the buffer are raw, meaning they have to be converted using [conversion functions](#conversion functions).
+The returned buffer can be used as an array with valid indexes ranging from `0` to `number_of_values_acquired-1`. The buffer contains all values acquired since the previous call of the same function. Values are stored in the buffer in the order they were acquired, the oldest ones at the beginning of the buffer and the latest ones at the end. Values stored in the buffer are raw, meaning they have to be converted using [conversion functions](#conversion-functions).
 
 **WARNING: When calling `dataAcquisition.getXXXRawValues()`, any buffer previously returned by the same function is invalidated, and accessing it will return random values. However, buffers returned by another `dataAcquisition.getYYYRawValues()` function are not affected. If you require to keep trace of the values through multiple calls of the same function, you have to copy these values to another location.**
 
 ### Quick access: obtain converted last acquired value
-To directly acquire the latest value of a channel, already converted to the relevant unit (Volts, Amperes or Celsius degrees), you can use the `float32_t get***()` functions. However, this interface will only give you access to the latest value of a channel, disregarding all other values that may have been acquired between two calls of the functions.
+To directly acquire the latest value of a channel, already converted to the relevant unit (Volts, Amperes or Celsius degrees), you can use the `float32_t get***()` functions. However, this interface will only give you access to the latest value of a channel, disregarding all other values that may have been acquired between two calls of the function.
 
-Theses functions are guaranteed to return a value except for the init stage where value `-1000` is returned if no acquisition have been performed yet since the start of the ADCs or if data acquisition has not been started yet.
+Theses functions are guaranteed to return a value except for the init stage where value `-1000` is returned if no acquisition has been performed yet since the start of the ADCs or if data acquisition has not been started yet.
 
 ## Data conversion
 
 ### Conversion functions
-TODO
+To convert a raw value into the relevant unit (Volts, Amperes or Celsius degrees), use the `float32_t convert***(uint16_t raw_value)` functions with the raw value as a parameter.
 
 ### Conversion settings edition
+If you require to tweak the conversion functions, use the `set***Parameters(float32_t gain, float32_t offset)` functions to update the conversion parameters. The conversion function applied to the raw value is: `converted_value = raw_value × gain + offset`.
+
+If you use the OwnTech Power Converter board, you normally do not have to change the parameters, as they have already been adjusted for the hardware sensors used on the board.
 
 # Module enabling and dependencies
 
