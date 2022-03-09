@@ -1,5 +1,7 @@
 **OwnTech Hardware Configuration** Zephyr Module is in charge of configuring the drivers for use with the OwnTech power converter board.
 
+[[_TOC_]]
+
 # Overview
 
 This module provides an easy-to-use, usage-based API to use peripherals by automatically configuring lower level drivers. It provides an interface for the following peripherals:
