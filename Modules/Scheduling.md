@@ -1,5 +1,7 @@
 **OwnTech Scheduling** Zephyr Module is in charge of scheduling user tasks.
 
+[[_TOC_]]
+
 # Overview
 
 This module allows for three tasks to be scheduled:
