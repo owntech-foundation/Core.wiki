@@ -117,7 +117,7 @@ If you require to tweak the conversion functions, use the `set***Parameters(floa
 
 If you use the OwnTech Power Converter board, you normally do not have to change the parameters, as they have already been adjusted for the hardware sensors used on the board.
 
-# Module enabling and dependencies
+# Module enable and dependencies
 
 This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_DATA_ACQUISITION=n` in `prj.conf` to prevent the module from loading.
 
