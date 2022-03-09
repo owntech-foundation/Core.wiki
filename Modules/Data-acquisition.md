@@ -10,10 +10,10 @@ The Data acquisition module configures the DMAs to store the ADCs acquisitions o
 
 To use the Data Acquisition module, include `DataAcquisition.h` in your source file. From there, a `dataAcquisition` object can be used to interact with the module.
 
-Before starting this module, you first have to [configure the ADCs](#Configuration). After configuration has been done, you can start the module by calling `dataAcquisition.start()`.
+Before starting this module, you first have to [configure the ADCs](#configuration). After configuration has been done, you can start the module by calling `dataAcquisition.start()`.
 
 ## Available functions list
-_Plase refer to the [API section](#API) below for details on how to use these functions._
+_Plase refer to the [API section](#api) below for details on how to use these functions._
 
 Start function:
 
@@ -85,7 +85,7 @@ _NOTE: The ADCs configuration can also be done directly using the [ADC Driver mo
 
 ## Starting the module
 
-When [ADC configurations](#Configuration) has been performed, you can call `dataAcquisition.start()` to start the module.
+When [ADC configurations](#configuration) has been performed, you can call `dataAcquisition.start()` to start the module.
 
 It is advised to only call the start function once all other modules initializations have been proceed to (e.g. at the end of the `main()`), as it will immediately start the ADCs and begin collect data.
 
