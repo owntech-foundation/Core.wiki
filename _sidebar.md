@@ -17,8 +17,7 @@
 - Modules under test
   - [CAN API](Modules/CAN%20API)
 - Technical information
-  - [Contributing to OwnTech](Contibuting%20guidelines)
-    - [Contributing using git](Contributing%20using%20git)
+  - [Contributing using git](Contributing%20using%20git)
   - [Zephyr modules](Zephyr%20modules)
   - [OwnTech Power API Libraries](OwnTech%20Power%20API%20Libraries)
   - [Additional resources](Additional%20resources)
