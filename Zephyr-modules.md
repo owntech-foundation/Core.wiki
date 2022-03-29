@@ -7,12 +7,14 @@ For most end-users, the drivers modules are intended as being black boxes provid
 The following modules are available in OwnTech Power API Core:
 
 User-level API modules:
-- [Data acquisition](Modules/Data acquisition)
+- [Data acquisition](Modules/Data%20acquisition)
+- [Hardware configuration](Modules/Hardware%20configuration)
+- [Scheduling](Modules/Scheduling)
 
 Driver modules
-- [Comparator driver](Modules/Comparator driver)
-- [DAC driver](Modules/DAC driver)
-- [HRTIM driver](Modules/HRTIM driver)
-- [NGND driver](Modules/NGND driver)
-- [Timer driver](Modules/Timer driver)
-- [VREFBUF driver](Modules/VREFBUF driver)
+- [ADC driver](Modules/ADC%20driver)
+- [Comparator driver](Modules/Comparator%20driver)
+- [DAC driver](Modules/DAC%20driver)
+- [HRTIM driver](Modules/HRTIM%20driver)
+- [NGND driver](Modules/NGND%20driver)
+- [Timer driver](Modules/Timer%20driver)
