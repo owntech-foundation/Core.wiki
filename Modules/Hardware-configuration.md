@@ -4,13 +4,14 @@
 
 # Overview
 
-This module provides an easy-to-use, usage-based API to use peripherals by automatically configuring lower level drivers. It provides an interface for the following peripherals:
+This module provides an easy-to-use, usage-based API to use peripherals by automatically configuring lower level drivers. It provides a high level interface for the following peripherals:
 
+* ADC
 * DAC
-* NGND
-* LED
-* Incremental encoder
 * HRTIM
+* LED
+* NGND
+* Incremental encoder
 * Extra UART
 
 Moreover, the library automatically sets up static configuration required by the OwnTech board. The following configuration is applied:
@@ -20,9 +21,10 @@ Moreover, the library automatically sets up static configuration required by the
 # API
 
 ## ADC
-- `void dataAcquisition.setAdc12DualMode(uint8_t dual_mode)`
-- `int8_t dataAcquisition.configureAdcChannels(uint8_t adc_number, const char* channel_list[], uint8_t channel_count)`
-- `void dataAcquisition.configureAdcTriggerSource(uint8_t adc_number, uint32_t trigger_source)`
+- `void setAdc12DualMode(uint8_t dual_mode)`
+- `int8_t configureAdcChannels(uint8_t adc_number, const char* channel_list[], uint8_t channel_count)`
+- `void dconfigureAdcTriggerSource(uint8_t adc_number, uint32_t trigger_source)`
+- `void configureAdcDiscontinuousMode(uint8_t adc_number, uint32_t dicontinuous_count)`
 - `void configureAdcDefaultAllMeasurements()`
 
 ## DAC
@@ -81,6 +83,6 @@ WARNING: Disabling this module will turn off the automatic configuration require
 When enabled, this module requires the following modules to be enabled:
 * OWNTECH_ADC_DRIVER
 * OWNTECH_DAC_DRIVER
+* OWNTECH_HRTIM_DRIVER
 * OWNTECH_NGND_DRIVER
 * OWNTECH_TIMER_DRIVER
-* OWNTECH_HRTIM_DRIVER
