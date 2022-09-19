@@ -9,7 +9,19 @@ TODO
 ## Available functions list
 _Plase refer to the [API section](#api) below for details on how to use these functions._
 
-TODO
+Accessors:
+* `uint16_t  getCanNodeAddr()`
+* `bool      getCtrlEnable()`
+* `float32_t getCtrlReference()`
+* `uint16_t  getBroadcastPeriod()`
+* `uint16_t  getControlPeriod()`
+
+Mutators:
+* `void setCanNodeAddr(uint16_t addr)`
+* `void setCtrlEnable(bool enable)`
+* `void setCtrlReference(float32_t reference)`
+* `void setBroadcastPeriod(uint16_t time_100_ms)`
+* `void setControlPeriod(uint16_t time_100_ms)`
 
 # Configuration
 
