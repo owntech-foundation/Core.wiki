@@ -4,7 +4,7 @@
 
 # Overview
 
-To use the Communication module, you must first activate if. Refer to the [Module enable and dependencies](#Module%20enable%20and%20dependencies) section below for that matter.
+To use the Communication module, you must first activate if. Refer to the [Module enable and dependencies](#Module-enable-and-dependencies) section below for that matter.
 
 Once the module is activated, you can include `CanCommunication.h` in your source file. From there, a `canCommunication` object can be used to interact with the module.
 
