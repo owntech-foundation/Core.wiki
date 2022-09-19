@@ -7,6 +7,7 @@
   - [Data acquisition](Modules/Data%20acquisition)
   - [Hardware configuration](Modules/Hardware%20configuration)
   - [Scheduling](Modules/Scheduling)
+  - [Communication API](Modules/Communication%2API)
 - Drivers
   - [ADC](Modules/ADC%20driver)
   - [Comparator](Modules/Comparator%20driver)
@@ -14,8 +15,6 @@
   - [HRTIM](Modules/HRTIM%20driver)
   - [NGND](Modules/NGND%20driver)
   - [Timer](Modules/Timer%20driver)
-- Modules under test
-  - [CAN API](Modules/CAN%20API)
 - Technical information
   - [Contributing using git](Contributing%20using%20git)
   - [Zephyr modules](Zephyr%20modules)
