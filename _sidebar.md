@@ -7,7 +7,7 @@
   - [Data acquisition](Modules/Data%20acquisition)
   - [Hardware configuration](Modules/Hardware%20configuration)
   - [Scheduling](Modules/Scheduling)
-  - [Communication API](Modules/Communication%2API)
+  - [Communication API](Modules/Communication%20API)
 - Drivers
   - [ADC](Modules/ADC%20driver)
   - [Comparator](Modules/Comparator%20driver)
