@@ -12,6 +12,8 @@ Once the module is activated, you can include `CanCommunication.h` in your sourc
 
 _Plase refer to the_ [_API section_](#api) _below for details on how to use these functions._
 
+### Functions available on the `canCommunication` object
+
 Accessors:
 
 * `uint16_t getCanNodeAddr()`
