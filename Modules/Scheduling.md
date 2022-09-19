@@ -19,4 +19,4 @@ This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH
 
 When enabled, this module requires the following module to be enabled:
 
-* OWNTECH_TIMER_DRIVER
+* [OWNTECH_TIMER_DRIVER](Modules/Timer driver)
