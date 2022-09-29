@@ -13,7 +13,7 @@ To use the Data Acquisition module, include `DataAcquisition.h` in your source f
 Before starting this module, you first have to [configure the ADCs](#configuration). After configuration has been done, you can start the module by calling `dataAcquisition.start()`.
 
 ## Available functions list
-_Plase refer to the [API section](#api) below for details on how to use these functions._
+_Please refer to the [API section](#api) below for details on how to use these functions._
 
 Start function:
 
