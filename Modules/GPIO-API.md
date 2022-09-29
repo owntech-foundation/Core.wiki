@@ -35,14 +35,14 @@ Functions to act on an output pin:
 The OwnTech GPIO API uses the STM32 naming of the pins (PA5, PB7, etc.).
 All functions are provided by a `gpio` object which becomes available after including the header.
 
-A pin first have to be configured in one of the following modes:
+A pin first has to be configured in one of the following modes:
 * `INPUT`
 * `INPUT_PULLUP`
 * `OUTPUT`
 
 This is done using the `configurePin()` function.
 
-Then, the pin can be handled using one of the acting functions.
+Then, the pin can be handled using one of the acting or getting functions depending on its configuration.
 
 Example:
 ```c
