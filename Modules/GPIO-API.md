@@ -17,11 +17,12 @@ It is also possible to use Zephyr GPIO API directly after including `GpioApi.h`.
 _Please refer to the [API section](#api) below for details on how to use these functions._
 
 Configuration function:
-
 - `void configurePin(pin_t pin, gpio_flags_t flags)`
 
-Functions to act on a pin:
+Function to get an input pin:
+* `uint8_t readPin(pin_t pin)`
 
+Functions to act on an output pin:
 * `void setPin(pin_t pin)`
 * `void resetPin(pin_t pin)`
 * `void togglePin(pin_t pin)`
@@ -45,13 +46,17 @@ Then, the pin can be handled using one of the acting functions.
 
 Example:
 ```c
+#include <stdio.h>
 #include "GpioApi.h"
 void main(void)
 {
   gpio.configurePin(PA5, OUTPUT);
+  gpio.configurePin(PC13, INPUT);
   while(1)
   {
     gpio.togglePin(PA5);
+    uint8_t val = gpio.readPin(PC13);
+    printf("Input value: %d\n", val);
     k_msleep(1000);
   }
 }
@@ -68,15 +73,17 @@ The header allows to use `GPIO_A`, `GPIO_B`, `GPIO_C` and `GPIO_D` with the Zeph
 
 For example:
 ```c
+#include <stdio.h>
 #include "GpioApi.h"
 void main(void)
 {
   gpio_pin_configure(GPIO_A, 5, GPIO_OUTPUT_ACTIVE);
-  gpio_pin_configure(GPIO_B, 7, GPIO_INPUT);
+  gpio_pin_configure(GPIO_C, 13, GPIO_INPUT);
   while(1)
   {
     gpio_pin_toggle(GPIO_A, 5);
-    int val = gpio_pin_get(GPIO_B, 7);
+    int val = gpio_pin_get(GPIO_C, 13);
+    printf("Input value: %d\n", val);
     k_msleep(1000);
   }
 }
