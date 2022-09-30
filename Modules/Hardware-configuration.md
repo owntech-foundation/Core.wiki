@@ -23,7 +23,7 @@ Moreover, the library automatically sets up static configuration required by the
 ## ADC
 - `void setAdc12DualMode(uint8_t dual_mode)`
 - `int8_t configureAdcChannels(uint8_t adc_number, const char* channel_list[], uint8_t channel_count)`
-- `void dconfigureAdcTriggerSource(uint8_t adc_number, uint32_t trigger_source)`
+- `void configureAdcTriggerSource(uint8_t adc_number, uint32_t trigger_source)`
 - `void configureAdcDiscontinuousMode(uint8_t adc_number, uint32_t dicontinuous_count)`
 - `void configureAdcDefaultAllMeasurements()`
 
