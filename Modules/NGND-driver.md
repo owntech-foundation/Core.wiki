@@ -12,7 +12,7 @@ Then, the driver structure has to be obtained from Zephyr using the following fu
 ```c
 const struct device* ngnd_driver = device_get_binding(NGND_DEVICE);
 ```
-Finally, the driver can be use to change the switch state using the following function:
+Finally, the driver can be used to change the switch state using the following function:
 ```c
 void ngnd_set(const struct device* dev, int value);
 ```
