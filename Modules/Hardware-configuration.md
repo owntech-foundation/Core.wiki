@@ -15,8 +15,8 @@ This module provides an easy-to-use, usage-based API to use peripherals by autom
 * Extra UART
 
 Moreover, the library automatically sets up static configuration required by the OwnTech board. The following configuration is applied:
-* VREFBUF is set to 2.048V
-* DAC 2 is set to output a 1.024V on PA6
+* VREFBUF is set to 2.048 V
+* DAC 2 is set to output 1.024 V on PA6
 
 # API
 
