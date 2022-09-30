@@ -2,7 +2,7 @@
 
 # Driver capabilities
 
-TODO
+This driver is able to configure ADC 1, 2 and 3 to acquire measures on the Twist boards (current, tension and temperature).
 
 # Available channels
 There are currently 6 channels that can be acquired by either ADC 1 or ADC 2, and 1 channel that is acquired by ADC 3.
