@@ -1,4 +1,6 @@
-**OwnTech HRTIM driver** Zephyr Module is in charge of STM32 G4 High-Resolution timer.
+**OwnTech HRTIM driver** Zephyr Module is in charge of STM32 G4 High-Resolution timer that is used to drive the power converter.
+
+This module is particularly low-level, and user should preferably interact with the power converter using the [Hardware configuration API](Modules/Hardware%20configuration).
 
 # Enabling or disabling the module
 
