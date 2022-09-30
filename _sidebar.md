@@ -19,5 +19,6 @@
 - Technical information
   - [Contributing using git](Contributing%20using%20git)
   - [Zephyr modules](Zephyr%20modules)
+  - [Server communication setup](Resources/server%20communication%20setup)
   - [OwnTech Power API Libraries](OwnTech%20Power%20API%20Libraries)
   - [Additional resources](Additional%20resources)
