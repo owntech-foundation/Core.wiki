@@ -78,7 +78,7 @@ Off functions:
 
 This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_HARDWARE_CONFIGURATION=n` in `prj.conf` to prevent the module from loading.
 
-WARNING: Disabling this module will turn off the automatic configuration required for proper calibration of the OwnTech Power Converter board. Only proceed if you know what you're doing, or you're working on a different board.
+WARNING: Disabling this module will turn off the automatic configuration required for proper calibration of the OwnTech Twist board. Only proceed if you know what you're doing, or you're working on a different board.
 
 When enabled, this module requires the following modules to be enabled:
 * [OWNTECH_ADC_DRIVER](Modules/ADC driver)
