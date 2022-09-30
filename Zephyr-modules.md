@@ -10,6 +10,8 @@ User-level API modules:
 - [Data acquisition](Modules/Data%20acquisition)
 - [Hardware configuration](Modules/Hardware%20configuration)
 - [Scheduling](Modules/Scheduling)
+- [Communication API](Modules/Communication%20API)
+- [GPIO API](Modules/GPIO%20API)
 
 Driver modules
 - [ADC driver](Modules/ADC%20driver)
