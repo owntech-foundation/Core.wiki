@@ -4,13 +4,13 @@
 
 # Overview
 
-**NOTE: Temperature sensor implementation is still under development, do not use this channel for now.**
-
 The Data acquisition module configures the DMAs to store the ADCs acquisitions of the power converters sensors, and dispatches them in per-channel buffers that can be read by the user. The module also provides functions to convert the raw values acquired by the sensors into values in the adequate unit.
 
 To use the Data Acquisition module, include `DataAcquisition.h` in your source file. From there, a `dataAcquisition` object can be used to interact with the module.
 
-Before starting this module, you first have to [configure the ADCs](#configuration). After configuration has been done, you can start the module by calling `dataAcquisition.start()`.
+Before starting this module, you first have to [configure the ADCs](#configuration).
+
+After configuration has been done, there are two ways of starting the module, depending on your use of other OwnTech APIs. If your code uses an [uninterruptible task](Modules/Scheduling), nothing more is required, Data Acquisition will be launched automatically when task is started. However, if you do not have an uninterruptible task in your code, you need to manually start the module by calling `dataAcquisition.start()`.
 
 ## Available functions list
 _Please refer to the [API section](#api) below for details on how to use these functions._
@@ -18,6 +18,7 @@ _Please refer to the [API section](#api) below for details on how to use these f
 Start function:
 
 - `int8_t dataAcquisition.start()`
+- `bool dataAcquisition.started()`
 
 Functions to obtain raw acquired data:
 
@@ -31,13 +32,25 @@ Functions to obtain raw acquired data:
 
 Functions to obtain only the latest value, already converted:
 
-* `float32_t getV1Low()`
-* `float32_t getV2Low()`
-* `float32_t getVHigh()`
-* `float32_t getI1Low()`
-* `float32_t getI2Low()`
-* `float32_t getIHigh()`
-* `float32_t getTemperature()`
+* `float32_t getV1Low(uint8_t* dataValid = nullptr);`
+* `float32_t getV2Low(uint8_t* dataValid = nullptr);`
+* `float32_t getVHigh(uint8_t* dataValid = nullptr);`
+* `float32_t getI1Low(uint8_t* dataValid = nullptr);`
+* `float32_t getI2Low(uint8_t* dataValid = nullptr);`
+* `float32_t getIHigh(uint8_t* dataValid = nullptr);`
+* `float32_t getTemperature(uint8_t* dataValid = nullptr);`
+* `float32_t getExtra(uint8_t* dataValid = nullptr);`
+* `float32_t getAnalogComm(uint8_t* dataValid = nullptr);`
+
+Functions to peek the latest value, already converted:
+
+* `float32_t peekV1Low()`
+* `float32_t peekV2Low()`
+* `float32_t peekVHigh()`
+* `float32_t peekI1Low()`
+* `float32_t peekI2Low()`
+* `float32_t peekIHigh()`
+* `float32_t peekTemperature()`
 
 Functions to convert a raw value:
 
@@ -82,16 +95,20 @@ _NOTE: The ADCs configuration can also be done directly using the [ADC Driver mo
 
 ## Starting the module
 
-After [ADC configurations](#configuration) has been performed, you can call `dataAcquisition.start()` to start the module.
+After [ADC configurations](#configuration) has been performed, there are two ways of starting the module, depending on your use of other OwnTech APIs.
+
+If your code uses an [uninterruptible task](Modules/Scheduling), nothing more is required, Data Acquisition will be launched automatically when task is started. However, if you do not have an uninterruptible task in your code, you need to manually start the module by calling `dataAcquisition.start()`.
 
 It is advised to only call the start function once all other modules initializations have been proceed to (e.g. at the end of the `main()`), as it will immediately start the ADCs and begin collect data.
 
 _Note: After module is started, it is not possible to change the ADC configuration any more._
 
 ## Obtaining values
-There are two ways of accessing the measures: the raw access that allows you to obtain all values and manage them manually, and the quick access that is easier to use but doesn't give you access to all values.
+There are two main ways of accessing the measures: the raw access that allows you to obtain all values and manage them manually, and the quick access that is easier to use but doesn't give you access to all values.
 
 **WARNING: both ways of accessing the values are incompatible as quick access functions will clear the internal buffers. For each channel, choose one way of accessing the data and stick to it. Different channels are independent and can be managed differently.**
+
+A third way of accessing the values by peeking them exists, but should be reserved to specific uses.
 
 ### Raw values
 To acquire raw values, use the `uint16_t* dataAcquisition.get***RawValues(uint32_t& number_of_values_acquired)` functions.
@@ -103,9 +120,19 @@ The returned buffer can be used as an array with valid indexes ranging from `0` 
 **WARNING: When calling `dataAcquisition.getXXXRawValues()`, any buffer previously returned by the same function is invalidated, and accessing it will return random values. However, buffers returned by another `dataAcquisition.getYYYRawValues()` function are not affected. If you require to keep trace of the values through multiple calls of the same function, you have to copy these values to another location.**
 
 ### Quick access: obtain converted last acquired value
-To directly acquire the latest value of a channel, already converted to the relevant unit (Volts, Amperes or Celsius degrees), you can use the `float32_t get***()` functions. However, this interface will only give you access to the latest value of a channel, disregarding all other values that may have been acquired between two calls of the function.
+To directly acquire the latest value of a channel, already converted to the relevant unit (Volts, Amperes or Celsius degrees), you can use the `float32_t get***()` functions. However, this interface will only give you access to the latest value of a channel, discarding all other values that may have been acquired between two calls of the function.
 
-Theses functions are guaranteed to return a value except for the init stage where value `-1000` is returned if no acquisition has been performed yet since the start of the ADCs or if data acquisition has not been started yet.
+Theses functions are guaranteed to return a value except for the init stage where value `NO_VALUE` is returned if no acquisition has been performed yet since the start of the ADCs or if data acquisition has not been started yet.
+
+An an optional parameter, a pointer to a `int8_t` variable can be provided. This variable will then be updated with one of the following values:
+- `DATA_IS_OK`: indicates that the returned data is a newly acquired value,
+- `DATA_IS_OLD`: indicates that the returned data is correct, but is not new. This value was already returned in a previous call of the function.
+- `DATA_IS_MISSING`: indicates that the returned data is `NO_VALUE`. No value has been acquired in this channel since the Data Acquisition module has been started.
+
+### Peeking access
+Peeking functions globally work like the quick access function, but they do not empty the buffers. The peeking functions allow to access the latest data of a channel without modification to the buffers, and thus can be used in combination with a get***() function in another part of the program.
+
+_It is not recommended to obtain data from a channel using its peek function alone, as its buffer will never clear, which can cause side effects._
 
 ## Data conversion
 
