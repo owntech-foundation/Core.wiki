@@ -126,7 +126,7 @@ Theses functions are guaranteed to return a value except for the init stage wher
 
 An an optional parameter, a pointer to a `int8_t` variable can be provided. This variable will then be updated with one of the following values:
 - `DATA_IS_OK`: indicates that the returned data is a newly acquired value,
-- `DATA_IS_OLD`: indicates that the returned data is correct, but is not new. This value was already returned in a previous call of the function.
+- `DATA_IS_OLD`: indicates that the returned data is correct, but is not new. No new value has been acquired in this channel since the previous call of the function.
 - `DATA_IS_MISSING`: indicates that the returned data is `NO_VALUE`. No value has been acquired in this channel since the Data Acquisition module has been started.
 
 ### Peeking access
