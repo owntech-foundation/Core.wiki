@@ -71,6 +71,8 @@ In the task main function (function passed as parameter to `defineAsynchronousTa
 
 This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_SCHEDULING=n` in `prj.conf` to prevent the module from loading.
 
-When enabled, this module requires the following module to be enabled:
+When enabled, this module requires the following modules to be enabled:
 
 * [OWNTECH_TIMER_DRIVER](Modules/Timer%20driver)
+* [OWNTECH_HRTIM_DRIVER](Modules/HRTIM%20driver)
+* [OWNTECH_DATA_ACQUISITION](Modules/Data%20acquisition)
