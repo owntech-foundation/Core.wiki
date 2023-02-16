@@ -148,5 +148,7 @@ If you use the OwnTech Power Converter board, you normally do not have to change
 
 This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_DATA_ACQUISITION=n` in `prj.conf` to prevent the module from loading.
 
-When enabled, this module requires the following module to also be enabled:
+When enabled, this module requires the following modules to also be enabled:
 * [OWNTECH_ADC_DRIVER](Modules/ADC driver)
+* [OWNTECH_HRTIM_DRIVER](Modules/HRTIM driver)
+* [OWNTECH_SCHEDULING](Modules/Scheduling)
