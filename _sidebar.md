@@ -2,7 +2,7 @@
 
 ---
 
-- [Home](Home)
+- [Home](home)
 - User-level API
   - [Data acquisition](Modules/Data%20acquisition)
   - [Hardware configuration](Modules/Hardware%20configuration)
