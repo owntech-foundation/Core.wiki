@@ -8,7 +8,7 @@
   - [Scheduling](Modules/Scheduling)
   - [Communication API](Modules/Communication%20API)
   - [GPIO API](Modules/GPIO%20API)
-- Drivers
+- [Drivers](driver)
   - [ADC](Modules/ADC%20driver)
   - [Comparator](Modules/Comparator%20driver)
   - [DAC](Modules/DAC%20driver)
