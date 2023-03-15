@@ -15,7 +15,7 @@
   - [HRTIM](Modules/HRTIM%20driver)
   - [NGND](Modules/NGND%20driver)
   - [Timer](Modules/Timer%20driver)
-- Technical information
+- [How to use the Power API](how-to)
   - [Contributing using git](Contributing%20using%20git)
   - [Zephyr modules](Zephyr%20modules)
   - [Server communication setup](Resources/server%20communication%20setup)
