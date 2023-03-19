@@ -1,6 +1,5 @@
 ### OwnTech Power API Core
 
----
 
 # [User level API](home)
   - [Data acquisition](Modules/Data%20acquisition)
