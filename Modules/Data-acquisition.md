@@ -8,9 +8,13 @@ The Data acquisition module configures the DMAs to store the ADCs acquisitions o
 
 To use the Data Acquisition module, include `DataAcquisition.h` in your source file. From there, a `dataAcquisition` object can be used to interact with the module.
 
-Before starting this module, you first have to [configure the ADCs](#configuration).
+If the Twist Shield is enabled in `CMakeLists.txt` (using `set(SHIELD twist)`), this module will provide additional functions to acquire Twist channels by name.
 
-After configuration has been done, there are two ways of starting the module, depending on your use of other OwnTech APIs. If your code uses an [uninterruptible task](Modules/Scheduling), nothing more is required, Data Acquisition will be launched automatically when task is started. However, if you do not have an uninterruptible task in your code, you need to manually start the module by calling `dataAcquisition.start()`.
+If you want specific ADC behavior (trigger sources, discontinuous mode, etc.), you may want to configure the ADCs using the [Hardware Configuration module](Modules/Hardware configuration#adc) first. Note that if you use the Twist channel, you can use `dataAcquisition.enableTwistDefaultChannels()` to automatically perform a standard configuration.
+
+Then, you can enable channels that you want to acquire. Note that if you used `dataAcquisition.enableTwistDefaultChannels()`, all current/tension channels have already been enabled as part of the default configuration.
+
+After channels have been enabled, there are two ways of starting the module, depending on your use of other OwnTech APIs. If your code uses an [uninterruptible task](Modules/Scheduling), nothing more is required, Data Acquisition will be started automatically when task is started. However, if you do not have an uninterruptible task in your code, you need to manually start the module by calling `dataAcquisition.start()`.
 
 ## Available functions list
 _Please refer to the [API section](#api) below for details on how to use these functions._
