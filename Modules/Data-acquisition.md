@@ -21,60 +21,43 @@ _Please refer to the [API section](#api) below for details on how to use these f
 
 Start function:
 
-- `int8_t dataAcquisition.start()`
-- `bool dataAcquisition.started()`
+* `int8_t dataAcquisition.start()`
+* `bool dataAcquisition.started()`
+
+Enable acquisitions:
+* `int8_t enableAcquisition(uint8_t adc_num, uint8_t pin_num)`
+* `int8_t enableShieldChannel(uint8_t adc_num, channel_t channel_name)` (only available if Twist shield is enabled)
 
 Functions to obtain raw acquired data:
 
-* `uint16_t* dataAcquisition.getV1LowRawValues(uint32_t& number_of_values_acquired)`
-* `uint16_t* dataAcquisition.getV2LowRawValues(uint32_t& number_of_values_acquired)`
-* `uint16_t* dataAcquisition.getVHighRawValues(uint32_t& number_of_values_acquired)`
-* `uint16_t* dataAcquisition.getI1LowRawValues(uint32_t& number_of_values_acquired)`
-* `uint16_t* dataAcquisition.getI2LowRawValues(uint32_t& number_of_values_acquired)`
-* `uint16_t* dataAcquisition.getIHighRawValues(uint32_t& number_of_values_acquired)`
-* `uint16_t* dataAcquisition.getTempSensorRawValues(uint32_t& number_of_values_acquired)`
+* `uint16_t* getRawValues(uint8_t adc_num, uint8_t pin_num, uint32_t& number_of_values_acquired)`
+* `uint16_t* getRawValues(channel_t channel, uint32_t& number_of_values_acquired)` (only available if Twist shield is enabled)
 
 Functions to obtain only the latest value, already converted:
 
-* `float32_t getV1Low(uint8_t* dataValid = nullptr);`
-* `float32_t getV2Low(uint8_t* dataValid = nullptr);`
-* `float32_t getVHigh(uint8_t* dataValid = nullptr);`
-* `float32_t getI1Low(uint8_t* dataValid = nullptr);`
-* `float32_t getI2Low(uint8_t* dataValid = nullptr);`
-* `float32_t getIHigh(uint8_t* dataValid = nullptr);`
-* `float32_t getTemperature(uint8_t* dataValid = nullptr);`
-* `float32_t getExtra(uint8_t* dataValid = nullptr);`
-* `float32_t getAnalogComm(uint8_t* dataValid = nullptr);`
+* `float32_t getLatest(uint8_t adc_num, uint8_t pin_num, uint8_t* dataValid)`
+* `float32_t getLatest(channel_t channel, uint8_t* dataValid)` (only available if Twist shield is enabled)
 
 Functions to peek the latest value, already converted:
 
-* `float32_t peekV1Low()`
-* `float32_t peekV2Low()`
-* `float32_t peekVHigh()`
-* `float32_t peekI1Low()`
-* `float32_t peekI2Low()`
-* `float32_t peekIHigh()`
-* `float32_t peekTemperature()`
+* `float32_t peek(uint8_t adc_num, uint8_t pin_num)`
+* `float32_t peek(channel_t channel)` (only available if Twist shield is enabled)
 
 Functions to convert a raw value:
 
-* `float32_t convertV1Low(uint16_t raw_value)`
-* `float32_t convertV2Low(uint16_t raw_value)`
-* `float32_t convertI1Low(uint16_t raw_value)`
-* `float32_t convertVHigh(uint16_t raw_value)`
-* `float32_t convertI2Low(uint16_t raw_value)`
-* `float32_t convertIHigh(uint16_t raw_value)`
-* `float32_t convertTemperature(uint16_t raw_value)`
+* `float32_t convert(uint8_t adc_num, uint8_t pin_num, uint16_t raw_value)`
+* `float32_t convert(channel_t channel, uint16_t raw_value)` (only available if Twist shield is enabled)
 
 Functions to tweak the conversion parameters:
 
-* `setV1LowParameters(float32_t gain, float32_t offset)`
-* `setI1LowParameters(float32_t gain, float32_t offset)`
-* `setV2LowParameters(float32_t gain, float32_t offset)`
-* `setI2LowParameters(float32_t gain, float32_t offset)`
-* `setVHighParameters(float32_t gain, float32_t offset)`
-* `setIHighParameters(float32_t gain, float32_t offset)`
-* `setTemperatureParameters(float32_t gain, float32_t offset)`
+* `void setParameters(uint8_t adc_num, uint8_t pin_num, float32_t gain, float32_t offset)`
+* `void setParameters(channel_t channel, float32_t gain, float32_t offset)` (only available if Twist shield is enabled)
+
+Function to trigger measures from an ADC with no automatic trigger:
+* `void triggerAcquisition(uint8_t adc_num)`
+
+Function to automatically configure all channels for the Twist shield:
+* `void enableTwistDefaultChannels()` (only available if Twist shield is enabled)
 
 # Configuration
 
