@@ -70,10 +70,23 @@ After using the `enableTwistDefaultChannels()` function, the ADC configuration i
   * HRTIM1 for ADC 1
   * HRTIM1 for ADC 2
   * Software for ADC 3
-* ADC 1 will acquire tensions (`v1_low`, `v2_low` and `v_high`)
-* ADC 2 will acquire currents (`i1_low`, `i2_low` and `i_high`)
+* ADC 1 will acquire `I1_LOW`, `V1_LOW` and `V_HIGH`
+* ADC 2 will acquire `I2_LOW`, `V2_LOW` and `I_HIGH`
 
 All these default configurations can still be changed using the configuration functions of the [Hardware Configuration module](Modules/Hardware configuration) or the ADC module, but this has to be done *before* DataAcquisition is started.
+
+### Available channels for Twist
+
+The available channels names that can be passed as a parameter when using the Twist shield are:
+* V1_LOW
+* V2_LOW
+* V_HIGH
+* I1_LOW
+* I2_LOW
+* I_HIGH
+* TEMP_SENSOR
+* EXTRA_MEAS
+* ANALOG_COMM
 
 ## Manual configuration
 
