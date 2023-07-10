@@ -78,15 +78,15 @@ All these default configurations can still be changed using the configuration fu
 ### Available channels for Twist
 
 The available channels names that can be passed as a parameter when using the Twist shield are:
-* V1_LOW
-* V2_LOW
-* V_HIGH
-* I1_LOW
-* I2_LOW
-* I_HIGH
-* TEMP_SENSOR
-* EXTRA_MEAS
-* ANALOG_COMM
+* `V1_LOW`
+* `V2_LOW`
+* `V_HIGH`
+* `I1_LOW`
+* `I2_LOW`
+* `I_HIGH`
+* `TEMP_SENSOR`
+* `EXTRA_MEAS`
+* `ANALOG_COMM`
 
 ## Manual configuration
 
