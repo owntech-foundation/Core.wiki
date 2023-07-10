@@ -61,18 +61,21 @@ Function to automatically configure all channels for the Twist shield:
 
 # Configuration
 
-By default the ADC configuration is:
+## Default configuration for the Twist shield
+
+After using the `enableTwistDefaultChannels()` function, the ADC configuration is:
 * ADC 1 and ADC 2 are not in dual-mode.
+* ADC 1 and ADC 2 are in discontinuous mode
 * Trigger sources are
   * HRTIM1 for ADC 1
   * HRTIM1 for ADC 2
   * Software for ADC 3
-
-All these default configurations can be changed using the configuration functions of the [Hardware Configuration module](Modules/Hardware configuration) or the ADC module.
-
-ADC channels have to be manually configured, but the quick configuration function `hwConfig.configureAdcDefaultAllMeasurements()` can be used to select all channels for acquisition. The quick configuration sets the following channels:
 * ADC 1 will acquire tensions (`v1_low`, `v2_low` and `v_high`)
 * ADC 2 will acquire currents (`i1_low`, `i2_low` and `i_high`)
+
+All these default configurations can still be changed using the configuration functions of the [Hardware Configuration module](Modules/Hardware configuration) or the ADC module, but this has to be done *before* DataAcquisition is started.
+
+## Manual configuration
 
 Refer to the [Hardware Configuration module](Modules/Hardware configuration) documentation for more details about ADC configuration.
 
@@ -98,38 +101,42 @@ There are two main ways of accessing the measures: the raw access that allows yo
 A third way of accessing the values by peeking them exists, but should be reserved to specific uses.
 
 ### Raw values
-To acquire raw values, use the `uint16_t* dataAcquisition.get***RawValues(uint32_t& number_of_values_acquired)` functions.
+To acquire raw values, use the `uint16_t* dataAcquisition.getRawValues()` functions.
 
-These functions take a `uint32_t` parameter and return a pointer to a `uint16_t` buffer. The parameter value will be updated to indicate the number of values that are available in the buffer. If the value is 0, do not try to access the buffer as it may be `nullptr`.
+Without a shield, the only available version of this function requires to pass the ADC number and PIN number to identify the channel. With an enabled shield, these parameters can be replaced by the channel name.
+
+These functions take a `uint32_t number_of_values_acquired` parameter. This parameter value will be updated to indicate the number of values that are available in the buffer. If the value is 0, do not try to access the returned buffer as it may be `nullptr`.
 
 The returned buffer can be used as an array with valid indexes ranging from `0` to `number_of_values_acquired-1`. The buffer contains all values acquired since the previous call of the same function. Values are stored in the buffer in the order they were acquired, the oldest ones at the beginning of the buffer and the latest ones at the end. Values stored in the buffer are raw, meaning they have to be converted using [conversion functions](#conversion-functions).
 
-**WARNING: When calling `dataAcquisition.getXXXRawValues()`, any buffer previously returned by the same function is invalidated, and accessing it will return random values. However, buffers returned by another `dataAcquisition.getYYYRawValues()` function are not affected. If you require to keep trace of the values through multiple calls of the same function, you have to copy these values to another location.**
+**WARNING: When calling `dataAcquisition.getRawValues()`, any buffer previously returned by the same function for the same channel is invalidated, and accessing it will return random values. However, buffers returned by the same function for other channels are not affected. If you require to keep trace of the values through multiple calls of the same function, you have to copy these values to another location.**
 
 ### Quick access: obtain converted last acquired value
-To directly acquire the latest value of a channel, already converted to the relevant unit (Volts, Amperes or Celsius degrees), you can use the `float32_t get***()` functions. However, this interface will only give you access to the latest value of a channel, discarding all other values that may have been acquired between two calls of the function.
+To directly acquire the latest value of a channel, already converted to the relevant unit (Volts, Amperes or Celsius degrees), you can use the `float32_t getLatest()` functions. However, this interface will only give you access to the latest value of a channel, discarding all other values that may have been acquired between two calls of the function.
 
-Theses functions are guaranteed to return a value except for the init stage where value `NO_VALUE` is returned if no acquisition has been performed yet since the start of the ADCs or if data acquisition has not been started yet.
+Without a shield, the only available version of this function requires to pass the ADC number and PIN number to identify the channel. With an enabled shield, these parameters can be replaced by the channel name.
 
-An an optional parameter, a pointer to a `int8_t` variable can be provided. This variable will then be updated with one of the following values:
+An an optional parameter, a pointer to a `uint8_t` variable can be provided. This variable will then be updated with one of the following values:
 - `DATA_IS_OK`: indicates that the returned data is a newly acquired value,
 - `DATA_IS_OLD`: indicates that the returned data is correct, but is not new. No new value has been acquired in this channel since the previous call of the function.
 - `DATA_IS_MISSING`: indicates that the returned data is `NO_VALUE`. No value has been acquired in this channel since the Data Acquisition module has been started.
 
-### Peeking access
-Peeking functions globally work like the quick access function, but they do not empty the buffers. The peeking functions allow to access the latest data of a channel without modification to the buffers, and thus can be used in combination with a get***() function in another part of the program.
+Theses functions are guaranteed to return a value except for the init stage where value `NO_VALUE` is returned if no acquisition has been performed yet since the start of the ADCs or if data acquisition has not been started yet.
 
-_It is not recommended to obtain data from a channel using its peek function alone, as its buffer will never clear, which can cause side effects._
+### Peeking access
+Peeking functions globally work like the quick access function, but they do not empty the buffers. The peeking functions allow to access the latest data of a channel without modification to the buffers, and thus can be used in combination with a getLatest() function in another part of the program.
+
+_It is not recommended to obtain data from a channel using its peek function alone, as its buffer will never be cleared, which can cause side effects._
 
 ## Data conversion
 
 ### Conversion functions
-To convert a raw value into the relevant unit (Volts, Amperes or Celsius degrees), use the `float32_t convert***(uint16_t raw_value)` functions with the raw value as a parameter.
+To convert a raw value into the relevant unit (Volts, Amperes or Celsius degrees), use the `float32_t convert()` functions with the raw value as a parameter.
 
 ### Conversion settings edition
-If you require to tweak the conversion functions, use the `set***Parameters(float32_t gain, float32_t offset)` functions to update the conversion parameters. The conversion function applied to the raw value is: `converted_value = raw_value × gain + offset`.
+If you require to tweak the conversion functions, use the `setParameters()` functions to update the conversion parameters. The conversion function applied to the raw value is: `converted_value = raw_value × gain + offset`.
 
-If you use the OwnTech Power Converter board, you normally do not have to change the parameters, as they have already been adjusted for the hardware sensors used on the board.
+If you use the Twist shield, you normally do not have to change the parameters, as they have already been adjusted for the hardware sensors used on the board.
 
 # Module enable and dependencies
 
