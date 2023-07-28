@@ -88,6 +88,21 @@ The available channels names that can be passed as a parameter when using the Tw
 * `EXTRA_MEAS`
 * `ANALOG_COMM`
 
+Depending on the configuration of the ADC channels, the data dispatch time might change.
+|Number of values|Number of ADC| Data dispatch time [µs]|
+|------|------|------|
+|6|2|~12.8|
+|5|2|~12.8|
+|4|2|~12.8|
+|3|2|~12.8|
+|2|2|~12.8|
+|6|1|~7.9|
+|5|1|~7.7|
+|4|1|~7.9|
+|3|1|~7.7|
+|2|1|~7.9|
+|1|1|~1.2|
+
 ## Manual configuration
 
 Refer to the [Hardware Configuration module](Modules/Hardware configuration) documentation for more details about ADC configuration.
