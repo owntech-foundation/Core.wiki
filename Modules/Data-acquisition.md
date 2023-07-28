@@ -89,7 +89,7 @@ The available channels names that can be passed as a parameter when using the Tw
 * `ANALOG_COMM`
 
 Depending on the configuration of the ADC channels, the data dispatch time might change.
-|Number of values|Number of ADC| Data dispatch time [µs]|
+|Number of channels|Number of ADC| Data dispatch time [µs]|
 |------|------|------|
 |6|2|~12.8|
 |5|2|~12.8|
