@@ -88,20 +88,16 @@ The available channels names that can be passed as a parameter when using the Tw
 * `EXTRA_MEAS`
 * `ANALOG_COMM`
 
-Depending on the configuration of the ADC channels, the data dispatch time might change.
-|Number of channels|Number of ADC| Data dispatch time [µs]|
-|------|------|------|
-|6|2|~12.8|
-|5|2|~12.8|
-|4|2|~12.8|
-|3|2|~12.8|
-|2|2|~12.8|
-|6|1|~7.9|
-|5|1|~7.7|
-|4|1|~7.9|
-|3|1|~7.7|
-|2|1|~7.9|
-|1|1|~1.2|
+The table below shows how long the process of data dispatch is, depending on the number of channels enabled and the number of ADC declared. In the results, if 2 ADCs are declared, none of them are empty.
+| Channels \ ADC | 2 | 1 |
+| ------ | ------ | ------ |
+| 6 | ~12.8 | ~7.9 |
+| 5 | ~12.8 | ~7.7 |
+| 4 | ~12.8 | ~7.9 |
+| 3 | ~12.8 | ~7.7 |
+| 2 | ~12.8 | ~7.9 |
+| 1 | X | ~1.2 |
+
 
 ## Manual configuration
 
