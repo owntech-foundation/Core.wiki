@@ -14,6 +14,6 @@
 # [How to use the Power API](how-to)
 - [Contributing using git](Contributing%20using%20git)
 - [Zephyr modules](Zephyr%20modules)
-- [Server communication setup](Resources/server%20communication%20setup)
+- [Server communication setup](Resources/Server%20Communication%20Setup)
 - [OwnTech Power API Libraries](OwnTech%20Power%20API%20Libraries)
 - [External resources](External%20resources)
