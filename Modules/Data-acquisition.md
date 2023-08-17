@@ -91,12 +91,12 @@ The available channels names that can be passed as a parameter when using the Tw
 The table below shows how long the process of data dispatch is, depending on the number of channels enabled and the number of ADC declared. In the results, if 2 ADCs are declared, none of them are empty.
 | Channels \ ADC | 2 | 1 |
 | ------ | ------ | ------ |
-| 6 | ~12.8 | ~7.9 |
-| 5 | ~12.8 | ~7.7 |
-| 4 | ~12.8 | ~7.9 |
-| 3 | ~12.8 | ~7.7 |
-| 2 | ~12.8 | ~7.9 |
-| 1 | X | ~1.2 |
+| 6 | ~12.8 µs | ~7.9 µs |
+| 5 | ~12.8 µs | ~7.7 µs |
+| 4 | ~12.8 µs | ~7.9 µs |
+| 3 | ~12.8 µs | ~7.7 µs |
+| 2 | ~12.8 µs | ~7.9 µs |
+| 1 | X | ~1.2 µs |
 
 
 ## Manual configuration
