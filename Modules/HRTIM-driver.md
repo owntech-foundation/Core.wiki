@@ -8,4 +8,4 @@ The module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_
 
 # Getting started
 
-<iframe src="http://jal.pythonanywhere.com/" width=800 height=1200>
+<iframe src="http://jal.pythonanywhere.com/" width=600 height=600>
