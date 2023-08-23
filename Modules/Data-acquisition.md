@@ -113,7 +113,7 @@ After [ADC configurations](#configuration) has been performed, there are two way
 
 If your code uses an [uninterruptible task](Modules/Scheduling), nothing more is required, Data Acquisition will be launched automatically when task is started. However, if you do not have an uninterruptible task in your code, you need to manually start the module by calling `dataAcquisition.start()`.
 
-It is advised to only call the start function once all other modules initializations have been proceed to (e.g. at the end of the `main()`), as it will immediately start the ADCs and begin collect data.
+In that case, it is advised to only call the start function once all other modules initializations have been proceed to (e.g. at the end of the `main()`), as it will immediately start the ADCs and begin collect data.
 
 _Note: After module is started, it is not possible to change the ADC configuration any more._
 
