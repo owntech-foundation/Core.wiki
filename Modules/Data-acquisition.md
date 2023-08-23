@@ -1,14 +1,14 @@
-**OwnTech Data Acquisition** Zephyr Module is in charge of acquiring data from OwnTech Power Converter sensors.
+**OwnTech Data Acquisition** Zephyr Module is in charge of acquiring data from Spin board ADCs and sensors located on shields.
 
 [[_TOC_]]
 
 # Overview
 
-The Data acquisition module configures the DMAs to store the ADCs acquisitions of the power converters sensors, and dispatches them in per-channel buffers that can be read by the user. The module also provides functions to convert the raw values acquired by the sensors into values in the adequate unit.
+The Data acquisition module configures the DMAs to store the ADCs acquisitions for the Spin board, and dispatches them in per-channel buffers that can be read by the user. The module also provides functions to convert the raw values acquired by the sensors into values in the adequate unit. If using a shield such as Twist, channels are automatically made available for configuration and conversions functions are automatically calibrated using the device tree.
 
 To use the Data Acquisition module, include `DataAcquisition.h` in your source file. From there, a `dataAcquisition` object can be used to interact with the module.
 
-If the Twist Shield is enabled in `CMakeLists.txt` (using `set(SHIELD twist)`), this module will provide additional functions to acquire Twist channels by name.
+To enable the Twist Shield channels, use `set(SHIELD twist)` `CMakeLists.txt`. From there, this module will provide additional functions to acquire and convert Twist channels by name.
 
 If you want specific ADC behavior (trigger sources, discontinuous mode, etc.), you may want to configure the ADCs using the [Hardware Configuration module](Modules/Hardware configuration#adc) first. Note that if you use the Twist channel, you can use `dataAcquisition.enableTwistDefaultChannels()` to automatically perform a standard configuration.
 
