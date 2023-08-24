@@ -1,4 +1,4 @@
-# [User level API](home)
+# [**User level API**](home)
 - [Data acquisition](Modules/Data%20acquisition)
 - [Hardware configuration](Modules/Hardware%20configuration)
 - [Scheduling](Modules/Scheduling)
