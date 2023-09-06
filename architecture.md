@@ -2,7 +2,7 @@
 
 OwnTech is based on a stack divided into four parts as shown in the image below.
 
-![The four blocks](uploads/c39d1d62fa76b11f94642d5f403d924d/image.png)
+![archi](uploads/8adfdf1aada6eadbfec7b8637ecea47f/archi.png)
 
 * **Communication Task** - operating on the mili-second scale, the communication task sends out averaged data to the outside world and receives commands or new data which is handed down the stack. In this series of tutorials, we will use the Serial Interface to communicate with the power converter.
 * **Slow-Control Task** - Also called Application Task, this task implements slow algorithms, typically on the hundreds of micro-secods scale. This type of algorithm changes the reference value that is tracked by the lower layer of the stack.
@@ -36,4 +36,4 @@ The image below shows the detail of the OwnTech stack. It shows:
   - Low-Level API - The legs and data acquisition low-level API allows to control the power flow and the data acquisition managed by the hardware MCU
   - Modules - All the different moduled deployed in Zephyr. The green ones are developed by the OwnTech team
 
-![image](uploads/10c4b93fd1f6f0c0b9f92330f159f81c/image.png)![archi](uploads/8adfdf1aada6eadbfec7b8637ecea47f/archi.png)
+![archi2](uploads/01c4a49c4d4ea08a8d0aa023b05c8f5f/archi2.png)
