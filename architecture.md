@@ -36,4 +36,4 @@ The image below shows the detail of the OwnTech stack. It shows:
   - Low-Level API - The legs and data acquisition low-level API allows to control the power flow and the data acquisition managed by the hardware MCU
   - Modules - All the different moduled deployed in Zephyr. The green ones are developed by the OwnTech team
 
-![image](uploads/10c4b93fd1f6f0c0b9f92330f159f81c/image.png)
+![image](uploads/10c4b93fd1f6f0c0b9f92330f159f81c/image.png)![archi](uploads/8adfdf1aada6eadbfec7b8637ecea47f/archi.png)
