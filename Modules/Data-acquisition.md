@@ -166,7 +166,5 @@ If you use the Twist shield, you normally do not have to change the parameters, 
 
 This module is loaded by default. The user explicitly has to set `CONFIG_OWNTECH_DATA_ACQUISITION=n` in `prj.conf` to prevent the module from loading.
 
-When enabled, this module requires the following modules to also be enabled:
-* [OWNTECH_ADC_DRIVER](Modules/ADC driver)
-* [OWNTECH_HRTIM_DRIVER](Modules/HRTIM driver)
-* [OWNTECH_SCHEDULING](Modules/Scheduling)
+When enabled, this module requires the following module to also be enabled:
+* [OWNTECH_HARDWARE_CONFIGURATION](Modules/Hardware configuration)
