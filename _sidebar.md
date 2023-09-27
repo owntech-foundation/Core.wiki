@@ -1,10 +1,12 @@
 # [**Owntech Architecture**](architecture)
 # [**User level API**](home)
-- [Data acquisition](Modules/Data%20acquisition)
-- [Hardware configuration](Modules/Hardware%20configuration)
-- [Scheduling](Modules/Scheduling)
 - [Communication API](Modules/Communication%20API)
+- [Data acquisition](Modules/Data%20acquisition)
 - [GPIO API](Modules/GPIO%20API)
+- [Hardware configuration](Modules/Hardware%20configuration)
+- [Power API](Modules/Power%20API)
+- [Scheduling](Modules/Scheduling)
+
 # [**Drivers**](driver)
 - [ADC](Modules/ADC%20driver)
 - [Comparator](Modules/Comparator%20driver)
@@ -12,6 +14,7 @@
 - [HRTIM](Modules/HRTIM%20driver)
 - [NGND](Modules/NGND%20driver)
 - [Timer](Modules/Timer%20driver)
+
 # [**How to use the Power API**](how-to)
 - [Contributing using git](Contributing%20using%20git)
 - [Zephyr modules](Zephyr%20modules)
