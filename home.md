@@ -1,6 +1,6 @@
 # Introduction
 
-Owntech Power API is a modular embedded software designed to running on the OwnTech Spin board to provide power converter features.
+Owntech Power API is a modular embedded software designed to run on the OwnTech Spin board to provide power converter features.
 The Core project is the main repository intended to be downloaded by end-users.
 
 It provides all the configuration required to begin a project with OwnTech Power API, and includes the ability to automatically download additional [OwnTech-libraries](OwnTech-Power-API-Libraries).
