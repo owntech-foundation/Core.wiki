@@ -1,5 +1,6 @@
 # [**Owntech Architecture**](architecture)
 # [**User level API**](home)
+- [Power API](Modules/Power-API)
 - [Communication API](Modules/Communication%20API)
 - [Data acquisition](Modules/Data%20acquisition)
 - [GPIO API](Modules/GPIO%20API)
