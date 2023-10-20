@@ -1,11 +1,10 @@
 # [**Owntech Architecture**](architecture)
 # [**User level API**](home)
-- [Power API](Modules/Power-API)
+- [Power API](Modules/Power%20API)
 - [Communication API](Modules/Communication%20API)
 - [Data acquisition](Modules/Data%20acquisition)
 - [GPIO API](Modules/GPIO%20API)
 - [Hardware configuration](Modules/Hardware%20configuration)
-- [Power API](Modules/Power%20API)
 - [Scheduling](Modules/Scheduling)
 
 # [**Drivers**](driver)
