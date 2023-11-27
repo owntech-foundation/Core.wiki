@@ -23,4 +23,8 @@ hwConfig.pwmInit(PWMC);
 hwConfig.pwmStart(PWMC);
 ```
 
-![newplot_8_](uploads/de6ba223087296888bff484b4548ef26/newplot_8_.png)
+
+| header | header |
+| ------ | ------ |
+| ![newplot_8_](uploads/de6ba223087296888bff484b4548ef26/newplot_8_.png)      | ![newplot_8_](uploads/de6ba223087296888bff484b4548ef26/newplot_8_.png)       |
+|        |        |
