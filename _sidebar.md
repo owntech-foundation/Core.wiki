@@ -1,4 +1,10 @@
+Contents
+
+# [Introduction](home)
 # [**Owntech Architecture**](architecture)
+
+Reference
+
 # [**User level API**](user-level-api)
 - [Power API](Modules/Power%20API)
 - [Communication API](Modules/Communication%20API)
