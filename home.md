@@ -24,11 +24,12 @@ Community support is provided via Discord. [Please join us and ask away!](https:
 
 Here's a quick summary of resources to help you find your way around: 
 
-[Getting started with the software](url)
-[Understand the OwnTech Architecture](url)
-[High Level API Guide](url)
-[Mid level abstraction layer guide](url)
-[Low level layer guide](url)
+- [Getting started with the software](url)
+- [Understand the OwnTech Architecture](url)
+- [High Level API Guide](url)
+- [Mid level abstraction layer guide](url)
+- [Low level layer guide](url)
+
 
 # Electricity basics
 
