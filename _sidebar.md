@@ -1,11 +1,11 @@
-Contents
+# Contents
 
-# [Introduction](home)
-# [**Owntech Architecture**](architecture)
+## [Introduction](home)
+## [**Owntech Architecture**](architecture)
 
 Reference
 
-# [**User level API**](user-level-api)
+## [**User level API**](user-level-api)
 - [Power API](Modules/Power%20API)
 - [Communication API](Modules/Communication%20API)
 - [Data acquisition](Modules/Data%20acquisition)
@@ -13,7 +13,7 @@ Reference
 - [Hardware configuration](Modules/Hardware%20configuration)
 - [Scheduling](Modules/Scheduling)
 
-# [**Drivers**](driver)
+## [**Drivers**](driver)
 - [ADC](Modules/ADC%20driver)
 - [Comparator](Modules/Comparator%20driver)
 - [DAC](Modules/DAC%20driver)
@@ -21,7 +21,7 @@ Reference
 - [NGND](Modules/NGND%20driver)
 - [Timer](Modules/Timer%20driver)
 
-# [**How to use the Power API**](how-to)
+## [**How to use the Power API**](how-to)
 - [Contributing using git](Contributing%20using%20git)
 - [Zephyr modules](Zephyr%20modules)
 - [Server communication setup](Resources/Server%20Communication%20Setup)
