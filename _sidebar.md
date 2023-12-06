@@ -1,17 +1,17 @@
 # Contents
 
-## [Introduction](home)
-## [Owntech Architecture](architecture)
+### [Introduction](home)
+### [Owntech Architecture](architecture)
 
-Reference
+# Reference
 
 ## [User level API](user-level-api)
-- [Power API](Modules/Power%20API)
-- [Communication API](Modules/Communication%20API)
-- [Data acquisition](Modules/Data%20acquisition)
-- [GPIO API](Modules/GPIO%20API)
-- [Hardware configuration](Modules/Hardware%20configuration)
-- [Scheduling](Modules/Scheduling)
+### [Power API](Modules/Power%20API)
+### [Communication API](Modules/Communication%20API)
+### [Data acquisition](Modules/Data%20acquisition)
+### [GPIO API](Modules/GPIO%20API)
+### [Hardware configuration](Modules/Hardware%20configuration)
+### [Scheduling](Modules/Scheduling)
 
 ## [Drivers](driver)
 - [ADC](Modules/ADC%20driver)
