@@ -1,4 +1,5 @@
-{+ This is the documentation of the latest developments in the OwnTech core software. +}
+> [!IMPORTANT]
+> This is the documentation of the latest developments in the OwnTech core software.
 
 # Introduction
 
