@@ -15,6 +15,7 @@ Our software suite main characteristics are:
 
 # Software map
 
+```mermaid
 mindmap
   root((mindmap))
     Origins
@@ -23,7 +24,7 @@ mindmap
       Popularisation
         British popular psychology author Tony Buzan
     Research
-      On effectiveness<br/>and features
+      On effectivness<br/>and features
       On Automatic creation
         Uses
             Creative techniques
@@ -32,6 +33,7 @@ mindmap
     Tools
       Pen and paper
       Mermaid
+```
 
 # Licensing
 
