@@ -15,14 +15,8 @@ Our software suite main characteristics are:
 
 # Software map
 
-```mermaid
-mindmap
-  root((spin.))
-    adc.
-      set()
-    dac.
-      set()
-```
+| abc | def |
+| --- | --- |
 
 # Licensing
 
