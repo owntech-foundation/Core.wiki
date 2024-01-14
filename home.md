@@ -13,6 +13,26 @@ Our software suite main characteristics are:
 - Uses a mid-level abstraction layer called
 - Uses low-level Zephyr-based modules for supporting advanced features of the micro-controller
 
+# Software map
+
+mindmap
+  root((mindmap))
+    Origins
+      Long history
+      ::icon(fa fa-book)
+      Popularisation
+        British popular psychology author Tony Buzan
+    Research
+      On effectiveness<br/>and features
+      On Automatic creation
+        Uses
+            Creative techniques
+            Strategic planning
+            Argument mapping
+    Tools
+      Pen and paper
+      Mermaid
+
 # Licensing
 
 The OwnTech software suite is licenced using a [LGPLV2.0](https://www.gnu.org/licenses/old-licenses/lgpl-2.0.html). This licence allows ease interfacing with both proprietary and open-source libraries, giving you freedom to choose the license of your future power library. 
