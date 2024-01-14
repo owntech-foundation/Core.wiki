@@ -1,3 +1,4 @@
+
 > [!IMPORTANT]
 > This is the documentation of the latest developments in the OwnTech core software.
 
@@ -12,11 +13,6 @@ Our software suite main characteristics are:
 - Deploys a high-level user API for fast prototyping
 - Uses a mid-level abstraction layer called
 - Uses low-level Zephyr-based modules for supporting advanced features of the micro-controller
-
-# Software map
-
-| abc | def |
-| --- | --- |
 
 # Licensing
 
